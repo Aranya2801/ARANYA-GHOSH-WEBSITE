@@ -72,7 +72,7 @@ export default function ProfessionalPage() {
               <FadeUp key={`${x.org}-${x.period}`}>
                 <div className="border border-line/10 bg-bg-2 p-6">
                   <div className="mb-3 flex flex-wrap items-center gap-3">
-                    <Badge accent={x.kind === 'published' ? 'violet' : x.kind === 'award' ? 'gold' : 'cyan'}>{x.badge}</Badge>
+                    <Badge accent={x.kind === 'research' ? 'violet' : x.kind === 'award' ? 'gold' : 'cyan'}>{x.badge}</Badge>
                     <span className="font-mono text-[11px] text-muted">{x.period}</span>
                   </div>
                   <h3 className="font-serif text-xl font-bold text-strong">{x.role}</h3>

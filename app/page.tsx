@@ -10,7 +10,7 @@ import { SITE } from '@/lib/site'
 const WORLDS: World[] = [
   { href: '/diary', title: 'Diary', tagline: 'The person behind the work', desc: 'Life chapters, photos from school and college, hobbies and journal entries.', accent: 'gold' },
   { href: '/professional', title: 'Professional', tagline: 'The résumé, live', desc: 'Education, experience, projects, skills, certifications and live GitHub activity.', accent: 'cyan' },
-  { href: '/research', title: 'Research', tagline: 'What I am curious about', desc: 'Published work, research internships and the questions I keep returning to.', accent: 'violet' },
+  { href: '/research', title: 'Research', tagline: 'What I am curious about', desc: 'Research internships, the code behind them, and the questions I keep returning to.', accent: 'violet' },
   { href: '/blog', title: 'Blog', tagline: 'Notes and write-ups', desc: 'Technical notes and longer thoughts, written in Markdown.', accent: 'green' },
 ]
 

@@ -5,13 +5,13 @@ import { EXPERIENCE, INTERESTS } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'Research',
-  description: 'Research experience, publication and interests of Aranya Ghosh.',
+  description: 'Research experience and interests of Aranya Ghosh.',
 }
 
 export default function ResearchPage() {
   return (
     <>
-      <PageHero accent="violet" eyebrow="research" title={<>Research <span className="text-gradient-research italic">life</span></>} subtitle="Three research internships, one paper, and a PhD in AI/ML as the goal." />
+      <PageHero accent="violet" eyebrow="research" title={<>Research <span className="text-gradient-research italic">life</span></>} subtitle="Three research internships so far. The long-term goal is a PhD in AI/ML." />
 
       <div className="mx-auto max-w-5xl space-y-20 px-6 py-16 md:px-12">
         <section>
@@ -32,10 +32,15 @@ export default function ResearchPage() {
                         <li key={b}>{b}</li>
                       ))}
                     </ul>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
+                    <div className="mt-4 flex flex-wrap items-center gap-1.5">
                       {x.tools.map((t) => (
                         <Tag key={t}>{t}</Tag>
                       ))}
+                      {x.repo && (
+                        <a href={x.repo} target="_blank" rel="noopener noreferrer" className="ml-auto font-mono text-[11px] text-research-violet hover:underline">
+                          code on GitHub →
+                        </a>
+                      )}
                     </div>
                   </div>
                 </FadeUp>

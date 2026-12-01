@@ -14,7 +14,7 @@ export interface Project {
 }
 
 export interface Experience {
-  kind: 'published' | 'conference' | 'award'
+  kind: 'research' | 'conference' | 'award'
   badge: string
   role: string
   org: string
@@ -23,6 +23,7 @@ export interface Experience {
   title: string
   bullets: string[]
   tools: string[]
+  repo?: string
 }
 
 export interface Chapter {
@@ -35,9 +36,9 @@ export interface Chapter {
 export const STATS = [
   { value: '9.22', label: 'BTech CGPA' },
   { value: 'AIR 3', label: 'GATE DS & AI' },
-  { value: '1', label: 'Published paper' },
+  { value: 'AIR 147', label: 'GATE CS & IT' },
   { value: '3', label: 'Research internships' },
-  { value: '6', label: 'ML projects' },
+  { value: '8', label: 'ML projects' },
 ]
 
 export const EDUCATION = [
@@ -93,19 +94,20 @@ export const EXAMS = [
 
 export const EXPERIENCE: Experience[] = [
   {
-    kind: 'published',
-    badge: 'Peer-reviewed publication',
+    kind: 'research',
+    badge: 'Radar ML',
     role: 'Research Intern — Machine Learning & Signal Processing',
     org: 'IIIT Nagpur',
     place: 'Nagpur, Maharashtra',
     period: 'May – Aug 2023',
-    title: 'Deep Convolutional Autoencoder for Radar-Based Classification of Similar Aided and Unaided Human Activities',
+    title: 'Convolutional autoencoder for telling apart similar aided and unaided human activities from radar',
     bullets: [
-      'Designed and trained a deep convolutional autoencoder to distinguish subtle radar signatures between aided and unaided human motion — a hard classification problem with real surveillance applications.',
-      'Built the full ML pipeline: radar data acquisition → preprocessing → feature extraction → autoencoder training → evaluation (accuracy, precision, recall).',
-      'Co-authored and published a peer-reviewed journal paper; sole student contributor from KIIT among a team of senior researchers.',
+      'Re-implemented the deep convolutional autoencoder (CAE) from Seyfioğlu, Özbayoğlu and Gürbüz, "Deep Convolutional Autoencoder for Radar-Based Classification of Similar Aided and Unaided Human Activities", IEEE Transactions on Aerospace and Electronic Systems 54(4), 2018.',
+      'The original recordings are not public, so I wrote a kinematic micro-Doppler simulator for all 12 activities in the paper, including cane, walker, crutches and wheelchair users.',
+      'On subject-disjoint test splits the deep models beat hand-crafted features by 11 to 15 points (96.2% vs 81.2% for an SVM). Limping vs. walking with a cane stays the hardest pair, and accuracy drops to about 35% at steep aspect angles.',
     ],
-    tools: ['Python', 'TensorFlow', 'NumPy', 'Pandas', 'Matplotlib', 'Jupyter'],
+    tools: ['Python', 'PyTorch', 'NumPy', 'SciPy', 'scikit-learn', 'Matplotlib'],
+    repo: 'https://github.com/Aranya2801/Deep-CNN-Autoencoder-for-Radar-Classification-of-Similar-Aided-vs-Unaided-Human-Activities',
   },
   {
     kind: 'conference',
@@ -121,6 +123,7 @@ export const EXPERIENCE: Experience[] = [
       'Supported testing and validation across simulated navigation environments; the project received positive recognition at a national conference.',
     ],
     tools: ['Python', 'OpenCV', 'TensorFlow', 'Hadoop', 'Linux'],
+    repo: 'https://github.com/Aranya2801/AI-Powered-Navigation-for-Autonomous-Vehicles-Real-Time-Hadoop-Cluster-Fault-Detection',
   },
   {
     kind: 'award',
@@ -136,16 +139,34 @@ export const EXPERIENCE: Experience[] = [
       'Awarded “Best Research Initiative” at KIIT DU for the quality and impact of the research.',
     ],
     tools: ['Python', 'Keras', 'TensorFlow', 'Pandas', 'Scikit-Learn', 'OpenCV'],
+    repo: 'https://github.com/Aranya2801/Predict-Heart-Attack-using-AI',
   },
 ]
 
 export const PROJECTS: Project[] = [
   {
+    title: 'JEE-LLM: exam-aware RL for small LLMs',
+    category: 'LLMs',
+    year: '2026',
+    summary: 'SFT (QLoRA) then GRPO on JEE Advanced style problems, scored on JEEBench with the real marking scheme. The question I care about: can a reward with negative marking teach a model when to skip? The pipeline runs end to end in CI; full 7B runs are still pending.',
+    tags: ['PyTorch', 'TRL', 'GRPO', 'QLoRA', 'DPO'],
+    github: 'https://github.com/Aranya2801/JEE-LLM-Fine-tuning',
+  },
+  {
+    title: 'RailMind: delay on the Howrah to New Delhi corridor',
+    category: 'Simulation',
+    year: '2026',
+    summary: 'Simulator of 300 days on the Grand Chord. Delay-aware dispatching beats priority-by-class on passenger delay; the "smart stop" idea from my own earlier proposal mostly did not hold up. Gradient boosting predicts terminal delay with 6.1 min MAE.',
+    tags: ['Python', 'Discrete-event sim', 'Gradient boosting'],
+    github: 'https://github.com/Aranya2801/RAILMIND-AI-Autonomous-Intelligent-Railway-Optimization-Network-FOR-INDIAN-RAILWAYS',
+  },
+  {
     title: 'Deep Radar Activity Classification',
-    category: 'Published',
+    category: 'Signal processing',
     year: '2023',
-    summary: 'Deep convolutional autoencoder for radar-based classification of human activities — the primary contribution to a co-authored journal paper (IIIT Nagpur).',
-    tags: ['Python', 'TensorFlow', 'Signal Processing', 'Autoencoder'],
+    summary: 'My re-implementation of the convolutional autoencoder from Seyfioğlu et al. (IEEE TAES, 2018) for radar micro-Doppler activity classification, done during the IIIT Nagpur internship.',
+    tags: ['Python', 'PyTorch', 'Micro-Doppler', 'Autoencoder'],
+    github: 'https://github.com/Aranya2801/Deep-CNN-Autoencoder-for-Radar-Classification-of-Similar-Aided-vs-Unaided-Human-Activities',
   },
   {
     title: 'Breast Cancer Detection — Medical Imaging AI',
@@ -153,6 +174,7 @@ export const PROJECTS: Project[] = [
     year: '2023',
     summary: 'VGG-16 and ResNet fine-tuned on mammogram datasets for binary classification, with a React.js + Flask interface for upload, inference and visualisation.',
     tags: ['CNN', 'Transfer Learning', 'React.js', 'Flask'],
+    github: 'https://github.com/Aranya2801/Breast-Cancer-Detection-Medical-Imaging-AI',
   },
   {
     title: 'Multi-Model Sentiment Analysis Platform',
@@ -181,6 +203,7 @@ export const PROJECTS: Project[] = [
     year: '2023',
     summary: 'Real-time activity classifier (walking, running, sleeping) from smartwatch accelerometer/gyroscope data using CNN and Random Forest.',
     tags: ['CNN', 'Random Forest', 'IoT', 'Real-time'],
+    github: 'https://github.com/Aranya2801/Real-Time-Activity-Recognition-via-Wearable-Sensors',
   },
 ]
 
@@ -252,7 +275,7 @@ export const CHAPTERS: Chapter[] = [
   { year: '2020', era: 'Entrance exams', title: 'JEE Main & KIITEE', body: 'JEE Main 94.23 percentile; KIITEE 91.23%. Joined KIIT University, Bhubaneswar, in September.' },
   { year: '2021', era: 'College', title: 'Data Science Group, photography & Khawab', body: 'Became Student Coordinator of the KIIT Data Science Group, and started shooting campus events and volunteering with Khawab.' },
   { year: '2022', era: 'First research', title: 'Medical AI at KIIT', body: 'Six months of research on cardiac-risk prediction with CNNs — awarded Best Research Initiative.' },
-  { year: '2023', era: 'Research summer', title: 'IIT Kharagpur & IIIT Nagpur', body: 'Autonomous-vehicle navigation at IIT-KGP and radar-based activity classification at IIIT-N, leading to a peer-reviewed paper.' },
+  { year: '2023', era: 'Research summer', title: 'IIT Kharagpur & IIIT Nagpur', body: 'Autonomous-vehicle navigation at IIT-KGP and radar-based activity classification at IIIT-N, where I re-implemented a convolutional autoencoder from the radar literature.' },
   { year: '2024', era: 'Graduation', title: 'BTech in IT — 9.22 CGPA', body: 'Graduated with First Class with Distinction, top 5% of the department.' },
   { year: '2026', era: 'Next', title: 'GATE AIR 3 · Rutgers', body: 'GATE 2026 — AIR 3 in Data Science & AI (81.33/100) and AIR 147 in CS & IT. Starting the MITA programme at Rutgers Business School in Fall 2026, with a PhD in AI/ML as the long-term goal.' },
 ]
