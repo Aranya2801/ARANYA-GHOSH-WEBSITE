@@ -1,6 +1,7 @@
 import 'server-only'
 import fs from 'node:fs'
 import path from 'node:path'
+import { withBase } from '@/lib/utils'
 
 export interface Photo {
   src: string
@@ -39,7 +40,7 @@ export function getPhotos(): { photos: Photo[]; categories: string[] } {
       if (!IMAGE.test(file)) continue
       const key = `${dir.name}/${file}`
       photos.push({
-        src: `/photos/${encodeURIComponent(dir.name)}/${encodeURIComponent(file)}`,
+        src: withBase(`/photos/${encodeURIComponent(dir.name)}/${encodeURIComponent(file)}`),
         caption: captions[key] ?? title(file.replace(IMAGE, '')),
         category: title(dir.name),
       })

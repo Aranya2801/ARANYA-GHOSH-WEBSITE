@@ -15,3 +15,9 @@ export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = {}) {
     ...opts,
   }).format(new Date(iso))
 }
+
+/** Prefix a root-relative asset path with the deploy sub-path (only set on GitHub Pages). */
+export function withBase(src: string) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+  return base && src.startsWith('/') && !src.startsWith('//') ? base + src : src
+}

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { NAV, SITE } from '@/lib/site'
+import { withBase } from '@/lib/utils'
 
 export default function SiteFooter() {
   return (
@@ -15,7 +16,7 @@ export default function SiteFooter() {
               {n.label}
             </Link>
           ))}
-          <a href="/feed.xml" className="transition-colors hover:text-strong">
+          <a href={withBase('/feed.xml')} className="transition-colors hover:text-strong">
             RSS
           </a>
           <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-strong">

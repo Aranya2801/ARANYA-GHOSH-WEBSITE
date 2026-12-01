@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { CornerDownLeft, Search } from 'lucide-react'
 import { SITE, NAV } from '@/lib/site'
 import { currentTheme, setTheme } from '@/components/Navbar'
-import { cn } from '@/lib/utils'
+import { cn, withBase } from '@/lib/utils'
 
 export interface PaletteEntry {
   title: string
@@ -80,7 +80,7 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
       },
       { id: 'gh', label: 'Open GitHub', group: 'Actions', hint: SITE.github, run: external(SITE.githubUrl) },
       { id: 'li', label: 'Open LinkedIn', group: 'Actions', run: external(SITE.linkedinUrl) },
-      { id: 'rss', label: 'RSS feed', group: 'Actions', run: go('/feed.xml') },
+      { id: 'rss', label: 'RSS feed', group: 'Actions', run: external(withBase('/feed.xml')) },
     ]
   }, [entries, router, close])
 

@@ -1,0 +1,46 @@
+# Static copy of the site on GitHub Pages:
+# https://aranya2801.github.io/ARANYA-GHOSH-WEBSITE/
+#
+# Builds with STATIC_EXPORT=1 and force-pushes the `out/` folder to the
+# gh-pages branch. Pages serves that branch as-is.
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      STATIC_EXPORT: '1'
+      BASE_PATH: /ARANYA-GHOSH-WEBSITE
+      NEXT_PUBLIC_SITE_URL: https://aranya2801.github.io/ARANYA-GHOSH-WEBSITE
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node scripts/prepare-static.mjs
+      - run: npx next build
+      # .nojekyll stops Pages from hiding the _next/ folder
+      - run: touch out/.nojekyll
+      - name: Push to gh-pages
+        working-directory: out
+        run: |
+          git init -q -b gh-pages
+          git config user.name "Aranya Ghosh"
+          git config user.email "aranyaghoshriku2801@gmail.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
