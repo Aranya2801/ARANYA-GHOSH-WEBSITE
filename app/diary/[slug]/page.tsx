@@ -9,8 +9,11 @@ export function generateStaticParams() {
   return getEntries('diary').map((e) => ({ slug: e.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const e = getEntry('diary', params.slug)
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const e = getEntry('diary', slug)
   if (!e) return {}
   return {
     title: e.title,
@@ -20,8 +23,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const entry = getEntry('diary', params.slug)
+export default async function Page({ params }: Props) {
+  const { slug } = await params
+  const entry = getEntry('diary', slug)
   if (!entry) notFound()
   return <EntryPage entry={entry} accent="gold" backHref="/diary" backLabel="Back to diary" />
 }
