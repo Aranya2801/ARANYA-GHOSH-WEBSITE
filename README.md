@@ -2,8 +2,9 @@
 
 Source for my personal website: résumé, research, a photo diary and a small blog.
 
-**Live demo:** https://aranya2801.github.io/ARANYA-GHOSH-WEBSITE/
+**Live demo:** [aranya2801.github.io/ARANYA-GHOSH-WEBSITE](https://aranya2801.github.io/ARANYA-GHOSH-WEBSITE/)
 
+[![Live demo](https://img.shields.io/badge/live%20demo-online-2ea44f)](https://aranya2801.github.io/ARANYA-GHOSH-WEBSITE/)
 [![CI](https://github.com/Aranya2801/ARANYA-GHOSH-WEBSITE/actions/workflows/ci.yml/badge.svg)](https://github.com/Aranya2801/ARANYA-GHOSH-WEBSITE/actions/workflows/ci.yml)
 [![Pages](https://github.com/Aranya2801/ARANYA-GHOSH-WEBSITE/actions/workflows/pages.yml/badge.svg)](https://github.com/Aranya2801/ARANYA-GHOSH-WEBSITE/actions/workflows/pages.yml)
 
