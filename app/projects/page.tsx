@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { ArrowUpRight } from 'lucide-react'
 import ProjectExplorer from '@/components/ProjectExplorer'
-import { PageHero, SectionLabel } from '@/components/ui'
+import { PageHero, SectionHeading } from '@/components/ui'
 import { ALL_PROJECTS, repoUrl } from '@/lib/projects'
 import { SITE } from '@/lib/site'
 
@@ -16,37 +15,42 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
-        accent="cyan"
-        eyebrow="github"
-        title={<>All projects</>}
+        eyebrow="GitHub"
+        title="All projects"
         subtitle={`My public repos, ${ALL_PROJECTS.length} of them, one line each. Many started as a class or weekend project and grew into a question I wanted answered properly.`}
       >
         <a
           href={SITE.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-1 font-mono text-[11px] text-muted hover:text-strong"
+          className="mt-6 inline-block py-2 font-serif text-[15px] font-medium text-strong underline"
         >
-          github.com/{SITE.github} <ArrowUpRight size={12} aria-hidden />
+          github.com/{SITE.github}
         </a>
       </PageHero>
 
-      <div className="mx-auto max-w-6xl space-y-16 px-6 py-16 md:px-12">
+      <div className="mx-auto max-w-[77rem] space-y-24 px-5 py-16 md:space-y-32 md:px-10 md:py-24">
         {featured.length > 0 && (
-          <section>
-            <SectionLabel accent="cyan">start here</SectionLabel>
-            <ul className="grid grid-cols-1 [overflow-wrap:anywhere] gap-px border border-line/10 bg-line/10 md:grid-cols-2 lg:grid-cols-4">
+          <section aria-labelledby="start">
+            <SectionHeading className="mb-0">
+              <span id="start">Start here</span>
+            </SectionHeading>
+            <ul className="[overflow-wrap:anywhere]">
               {featured.map((p) => (
-                <li key={p.repo} className="bg-bg-2">
+                <li key={p.repo} className="border-b border-line/30">
                   <a
                     href={repoUrl(p.repo)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block h-full border-t-2 border-t-transparent p-5 transition-colors hover:border-t-pro-cyan hover:bg-bg-3"
+                    className="row-link -mx-2 grid gap-2 px-2 py-6 text-ink no-underline md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10"
                   >
-                    <div className="font-mono text-[11px] text-muted">{p.category}</div>
-                    <h3 className="mt-1 font-serif text-lg font-bold text-strong group-hover:text-pro-cyan">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
+                    <span>
+                      <span className="row-title block font-serif text-[clamp(1.3rem,2.4vw,1.75rem)] font-semibold leading-tight text-strong">{p.title}</span>
+                      <span className="mt-1 block text-[15px] text-muted">
+                        {p.category}, in {p.language}
+                      </span>
+                    </span>
+                    <span className="max-w-[60ch] text-[1.0625rem] leading-relaxed">{p.summary}</span>
                   </a>
                 </li>
               ))}
@@ -54,8 +58,10 @@ export default function ProjectsPage() {
           </section>
         )}
 
-        <section>
-          <SectionLabel accent="cyan">everything</SectionLabel>
+        <section aria-labelledby="everything">
+          <SectionHeading>
+            <span id="everything">Everything</span>
+          </SectionHeading>
           <ProjectExplorer projects={ALL_PROJECTS} />
         </section>
       </div>

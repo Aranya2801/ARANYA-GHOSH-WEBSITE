@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
 import Markdown from '@/components/Markdown'
-import { ACCENT, Tag, type Accent } from '@/components/ui'
+import { Tag, type Accent } from '@/components/ui'
 import type { Entry } from '@/lib/content'
-import { cn, formatDate } from '@/lib/utils'
+import { formatDate } from '@/lib/utils'
 import { SITE } from '@/lib/site'
 
 export default function EntryPage({ entry, accent, backHref, backLabel }: { entry: Entry; accent: Accent; backHref: string; backLabel: string }) {
@@ -19,24 +18,19 @@ export default function EntryPage({ entry, accent, backHref, backLabel }: { entr
     mainEntityOfPage: url,
   }
   return (
-    <article className="mx-auto max-w-3xl px-6 py-14">
+    <article className="mx-auto max-w-3xl px-5 py-14 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Link href={backHref} className="mb-8 inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-strong">
-        <ArrowLeft size={12} aria-hidden /> {backLabel}
+      <Link href={backHref} className="mb-8 inline-block py-2 font-serif text-[15px] font-medium text-strong underline">
+        {backLabel}
       </Link>
-      <header className="mb-10 border-b border-line/10 pb-8">
-        <div className={cn('mb-3 flex flex-wrap gap-x-3 font-mono text-xs', ACCENT[accent].label)}>
-          <time dateTime={entry.date}>{formatDate(entry.date, { month: 'long' })}</time>
-          <span aria-hidden>·</span>
-          <span>{entry.readTime} min read</span>
-          {entry.mood && (
-            <>
-              <span aria-hidden>·</span>
-              <span>{entry.mood}</span>
-            </>
-          )}
-        </div>
-        <h1 className="font-serif text-4xl font-bold leading-tight text-strong md:text-5xl">{entry.title}</h1>
+      <header className="mb-10 border-b-2 border-line pb-8">
+        <p className="mb-4 text-[15px] text-muted">
+          <time dateTime={entry.date} className="num text-strong">
+            {formatDate(entry.date, { month: 'long' })}
+          </time>
+          , {entry.readTime} min read{entry.mood ? `, ${entry.mood}` : ''}
+        </p>
+        <h1 className="font-serif text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em]">{entry.title}</h1>
         {entry.tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {entry.tags.map((t) => (
@@ -47,11 +41,11 @@ export default function EntryPage({ entry, accent, backHref, backLabel }: { entr
       </header>
 
       {entry.youtube && (
-        <div className="mb-10 aspect-video w-full border border-line/10">
+        <div className="mb-10 aspect-video w-full outline outline-1 -outline-offset-1 outline-line">
           <iframe
             className="h-full w-full"
             src={`https://www.youtube-nocookie.com/embed/${entry.youtube}`}
-            title={`${entry.title} — video`}
+            title={`Video: ${entry.title}`}
             loading="lazy"
             allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

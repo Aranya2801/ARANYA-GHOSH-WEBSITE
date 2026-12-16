@@ -9,9 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Playfair Display Variable"', 'Georgia', 'serif'],
-        sans: ['"DM Sans Variable"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
+        // Almanac: Hanken Grotesk for every head, Newsreader for prose and labels,
+        // IBM Plex Mono for figures only. `serif` keeps its name so existing
+        // `font-serif` heads pick up the grotesk.
+        serif: ['"Hanken Grotesk Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Newsreader Variable"', 'ui-serif', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         bg: { DEFAULT: v('bg'), 2: v('bg2'), 3: v('bg3') },
@@ -19,10 +22,13 @@ const config: Config = {
         strong: v('strong'),
         muted: v('muted'),
         line: v('line'),
-        diary: { gold: v('gold'), amber: v('amber'), rose: v('rose') },
-        pro: { cyan: v('cyan'), blue: v('blue'), ice: v('ice') },
-        research: { violet: v('violet'), green: v('green'), lavender: v('lavender') },
+        accent: { DEFAULT: v('accent'), 2: v('accent2'), ink: v('accent-ink') },
+        // The old section accents all print in the one magenta.
+        diary: { gold: v('accent'), amber: v('accent'), rose: v('accent') },
+        pro: { cyan: v('accent'), blue: v('accent'), ice: v('accent') },
+        research: { violet: v('accent'), green: v('accent'), lavender: v('accent') },
       },
+      borderRadius: { none: '0', sm: '2px', DEFAULT: '2px' },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4,0,0.6,1) infinite',
       },

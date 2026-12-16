@@ -6,9 +6,9 @@ export default function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="no-print inline-flex items-center gap-2 border border-pro-cyan px-4 py-2 font-mono text-xs text-pro-cyan transition-colors hover:bg-pro-cyan/10"
+      className="no-print inline-flex min-h-11 items-center gap-2 rounded-sm border border-accent bg-accent px-5 font-serif text-[15px] font-medium text-accent-ink transition-colors hover:border-accent-2 hover:bg-accent-2 active:bg-accent-2"
     >
-      <Printer size={13} aria-hidden /> Print / save as PDF
+      <Printer size={15} aria-hidden /> Print or save as PDF
     </button>
   )
 }

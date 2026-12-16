@@ -1,6 +1,5 @@
 'use client'
 import { useMemo, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { EmptyState } from '@/components/ui'
 import { PROJECT_CATEGORIES, repoUrl, type ProjectCategory, type RepoProject } from '@/lib/projects'
 import { cn } from '@/lib/utils'
@@ -29,57 +28,56 @@ export default function ProjectExplorer({ projects }: { projects: RepoProject[] 
 
   return (
     <div>
-      <div className="mb-10 space-y-4">
-        <label className="block w-full md:max-w-sm">
-          <span className="sr-only">Search projects</span>
+      <div className="mb-12 space-y-4">
+        <label className="block w-full md:max-w-md">
+          <span className="mb-1.5 block text-[15px] font-medium text-muted">Search projects</span>
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search by name, topic or language…"
-            className="w-full border border-line/20 bg-bg-2 px-3 py-2 font-mono text-xs text-strong outline-none placeholder:text-muted focus:border-line/50"
+            placeholder="Name, topic or language"
+            className="w-full rounded-none border border-muted bg-bg-2 px-3 py-2.5 text-base text-strong placeholder:text-muted hover:border-strong focus:border-strong"
           />
         </label>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by area">
           <Chip on={cat === null} onClick={() => setCat(null)}>
-            All · {projects.length}
+            All <span className="num">{projects.length}</span>
           </Chip>
           {PROJECT_CATEGORIES.filter((c) => counts.has(c)).map((c) => (
             <Chip key={c} on={cat === c} onClick={() => setCat(cat === c ? null : c)}>
-              {c} · {counts.get(c)}
+              {c} <span className="num">{counts.get(c)}</span>
             </Chip>
           ))}
         </div>
+        <p role="status" aria-live="polite" className="text-[15px] text-muted">
+          Showing <span className="num text-strong">{shown.length}</span> of <span className="num">{projects.length}</span>
+          {cat ? ` in ${cat}` : ''}
+          {q.trim() ? ` matching “${q.trim()}”` : ''}.
+        </p>
       </div>
 
       {groups.length === 0 ? (
-        <EmptyState>Nothing matches that search.</EmptyState>
+        <EmptyState>Nothing matches that search. Try a language such as Python, or clear the filter.</EmptyState>
       ) : (
-        <div className="space-y-12">
+        <div className="space-y-16">
           {groups.map(([c, ps]) => (
             <section key={c} aria-labelledby={`cat-${c}`}>
-              <h2 id={`cat-${c}`} className="mb-4 flex items-baseline gap-3 font-serif text-xl font-bold text-strong">
+              <h3 id={`cat-${c}`} className="flex items-baseline justify-between gap-3 border-b-2 border-line pb-2 font-serif text-xl font-semibold text-strong">
                 {c}
-                <span className="font-mono text-[11px] font-normal text-muted">{ps.length}</span>
-              </h2>
-              <ul className="grid grid-cols-1 [overflow-wrap:anywhere] gap-px border border-line/10 bg-line/10 md:grid-cols-2 lg:grid-cols-3">
+                <span className="num text-[15px] font-normal text-muted">{ps.length}</span>
+              </h3>
+              <ul className="[overflow-wrap:anywhere]">
                 {ps.map((p) => (
-                  <li key={p.repo} className="bg-bg-2">
+                  <li key={p.repo} className="border-b border-line/30">
                     <a
                       href={repoUrl(p.repo)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex h-full flex-col p-5 transition-colors hover:bg-bg-3"
+                      className="row-link -mx-2 grid gap-1 px-2 py-4 text-ink no-underline md:grid-cols-[minmax(0,3fr)_minmax(0,7fr)_minmax(0,2fr)] md:items-baseline md:gap-6"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-serif text-base font-bold text-strong group-hover:text-pro-cyan">{p.title}</h3>
-                        <ArrowUpRight size={14} className="mt-1 shrink-0 text-muted" aria-hidden />
-                      </div>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.summary}</p>
-                      <div className="mt-4 flex items-center justify-between gap-3 font-mono text-[11px] text-muted">
-                        <span className="truncate" title={p.repo}>{p.repo}</span>
-                        <span className="shrink-0">{p.language}</span>
-                      </div>
+                      <span className="row-title font-serif text-lg font-semibold leading-snug text-strong">{p.title}</span>
+                      <span className="leading-relaxed">{p.summary}</span>
+                      <span className="text-sm text-muted md:text-right">{p.language}</span>
                     </a>
                   </li>
                 ))}
@@ -99,8 +97,8 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        'border px-2.5 py-1 font-mono text-[11px] transition-colors',
-        on ? 'border-pro-cyan bg-pro-cyan/10 text-pro-cyan' : 'border-line/20 text-muted hover:text-strong'
+        'inline-flex min-h-11 items-center gap-2 rounded-sm border px-3 font-serif text-[15px] font-medium transition-colors',
+        on ? 'border-strong bg-strong text-bg' : 'border-line/50 text-strong hover:bg-bg-2 active:bg-bg-3'
       )}
     >
       {children}

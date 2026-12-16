@@ -143,16 +143,16 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
     <>
       {open && (
         <div
-          className="no-print fixed inset-0 z-[80] flex items-start justify-center bg-black/60 px-4 pt-[14vh] backdrop-blur-sm"
+          className="no-print fixed inset-0 z-[80] flex items-start justify-center bg-strong/50 px-4 pt-[14vh]"
           onMouseDown={(e) => e.target === e.currentTarget && close()}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            className="w-full max-w-xl overflow-hidden border border-line/20 bg-bg-2 shadow-2xl"
+            className="w-full max-w-xl overflow-hidden border-t-2 border-strong bg-bg-2"
           >
-            <div className="flex items-center gap-3 border-b border-line/10 px-4">
+            <div className="flex items-center gap-3 border-b-2 border-line px-4">
               <Search size={15} className="text-muted" aria-hidden />
               <input
                 ref={inputRef}
@@ -165,19 +165,19 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onInputKey}
                 placeholder="Search pages, posts, actions…"
-                className="h-12 w-full bg-transparent font-mono text-sm text-strong outline-none placeholder:text-muted"
+                className="h-12 w-full bg-transparent text-base text-strong outline-none placeholder:text-muted"
               />
-              <kbd className="border border-line/20 px-1.5 py-0.5 font-mono text-[11px] text-muted">esc</kbd>
+              <kbd className="num rounded-sm border border-line/40 px-1.5 py-0.5 text-[13px] text-muted">esc</kbd>
             </div>
 
             <ul id={listId} ref={listRef} role="listbox" className="max-h-[50vh] overflow-y-auto py-1">
-              {results.length === 0 && <li className="px-4 py-8 text-center font-mono text-xs text-muted">No matches</li>}
+              {results.length === 0 && <li className="px-4 py-8 text-center text-[15px] text-muted">No matches</li>}
               {results.map((item, i) => {
                 const newGroup = i === 0 || results[i - 1].group !== item.group
                 return (
                   <li key={item.id} role="presentation">
                     {newGroup && (
-                      <div className="px-4 pb-1 pt-3 font-mono text-[11px] text-muted">{item.group}</div>
+                      <div className="px-4 pb-1 pt-3 text-[13px] font-medium text-muted">{item.group}</div>
                     )}
                     <div
                       id={`${listId}-${i}`}
@@ -186,12 +186,12 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
                       onMouseEnter={() => setActive(i)}
                       onClick={item.run}
                       className={cn(
-                        'flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-sm',
-                        i === active ? 'bg-research-green/10 text-strong' : 'text-ink'
+                        'flex min-h-11 cursor-pointer items-center justify-between gap-3 border-t border-line/30 px-4 py-2.5 text-[15px]',
+                        i === active ? 'bg-bg-3 text-strong underline decoration-accent decoration-2' : 'text-ink'
                       )}
                     >
                       <span className="truncate">{item.label}</span>
-                      <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-muted">
+                      <span className="flex shrink-0 items-center gap-2 text-[13px] text-muted no-underline">
                         {item.hint}
                         {i === active && <CornerDownLeft size={11} aria-hidden />}
                       </span>
@@ -205,7 +205,7 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
       )}
 
       <div role="status" aria-live="polite" className="pointer-events-none fixed bottom-6 left-1/2 z-[90] -translate-x-1/2">
-        {toast && <div className="border border-line/20 bg-bg-2 px-4 py-2 font-mono text-xs text-strong shadow-xl">{toast}</div>}
+        {toast && <div className="border-t-2 border-strong bg-bg-2 px-4 py-2 text-[15px] text-strong">{toast}</div>}
       </div>
     </>
   )

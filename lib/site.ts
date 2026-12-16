@@ -3,7 +3,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aranyaghosh.org',
   tagline: 'AI researcher and engineer, working towards a PhD',
   description:
-    'GATE 2026 AIR 3 (DS & AI) · MS-MITA at Rutgers Business School · ML/AI researcher · IIT Kharagpur & IIIT Nagpur alum',
+    'ML/AI researcher: GATE 2026 AIR 3 in Data Science & AI, MS-MITA at Rutgers Business School, former research intern at IIT Kharagpur and IIIT Nagpur.',
   email: 'aranyaghoshriku2801@gmail.com',
   github: 'Aranya2801',
   githubUrl: 'https://github.com/Aranya2801',

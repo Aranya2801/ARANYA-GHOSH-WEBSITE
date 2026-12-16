@@ -21,9 +21,9 @@
     "new:diary": "node scripts/new-entry.mjs diary"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.1.0",
-    "@fontsource-variable/jetbrains-mono": "^5.1.0",
-    "@fontsource-variable/playfair-display": "^5.1.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "clsx": "^2.1.1",
     "framer-motion": "^12.43.0",
     "gray-matter": "^4.0.3",

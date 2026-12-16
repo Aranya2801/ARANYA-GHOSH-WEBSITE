@@ -53,8 +53,8 @@ export default function Gallery({ photos, categories }: { photos: GalleryPhoto[]
             aria-pressed={cat === c}
             onClick={() => setCat(c)}
             className={cn(
-              'border px-3 py-1 font-mono text-[11px] transition-colors',
-              cat === c ? 'border-diary-gold bg-diary-gold/10 text-diary-gold' : 'border-line/20 text-muted hover:text-strong'
+              'inline-flex min-h-11 items-center rounded-sm border px-3 font-serif text-[15px] font-medium transition-colors',
+              cat === c ? 'border-strong bg-strong text-bg' : 'border-line/50 text-strong hover:bg-bg-2 active:bg-bg-3'
             )}
           >
             {label(c)}
@@ -62,25 +62,25 @@ export default function Gallery({ photos, categories }: { photos: GalleryPhoto[]
         ))}
       </div>
 
-      <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 lg:grid-cols-4">
         {shown.map((p, i) => (
           <li key={p.src}>
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="group relative block aspect-square w-full overflow-hidden border border-line/10 bg-bg-2"
+              className="group block w-full text-left"
               aria-label={`Open photo: ${p.caption}`}
             >
+              <span className="relative block aspect-square w-full overflow-hidden bg-bg-2 outline outline-1 -outline-offset-1 outline-line">
               <Image
                 src={p.src}
                 alt={p.caption}
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-cover saturate-[0.65]"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-left font-mono text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                {p.caption}
               </span>
+              <span className="mt-2 block text-[15px] leading-snug text-ink group-hover:underline group-hover:decoration-accent">{p.caption}</span>
             </button>
           </li>
         ))}
@@ -91,26 +91,26 @@ export default function Gallery({ photos, categories }: { photos: GalleryPhoto[]
           role="dialog"
           aria-modal="true"
           aria-label={current.caption}
-          className="fixed inset-0 z-[85] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-[85] flex items-center justify-center bg-strong/95 p-4"
           onMouseDown={(e) => e.target === e.currentTarget && setIndex(null)}
         >
-          <button ref={closeRef} type="button" onClick={() => setIndex(null)} aria-label="Close" className="absolute right-4 top-4 p-2 text-white/80 hover:text-white">
+          <button ref={closeRef} type="button" onClick={() => setIndex(null)} aria-label="Close" className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center text-bg hover:bg-bg/10">
             <X size={22} />
           </button>
           {shown.length > 1 && (
             <>
-              <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute left-2 p-3 text-white/80 hover:text-white md:left-6">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute left-2 flex h-11 w-11 items-center justify-center text-bg hover:bg-bg/10 md:left-6">
                 <ChevronLeft size={28} />
               </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute right-2 p-3 text-white/80 hover:text-white md:right-6">
+              <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute right-2 flex h-11 w-11 items-center justify-center text-bg hover:bg-bg/10 md:right-6">
                 <ChevronRight size={28} />
               </button>
             </>
           )}
           <figure className="relative h-[80vh] w-full max-w-5xl">
             <Image src={current.src} alt={current.caption} fill sizes="100vw" className="object-contain" priority />
-            <figcaption className="absolute inset-x-0 -bottom-9 text-center font-mono text-xs text-white/80">
-              {current.caption} · {(index ?? 0) + 1}/{shown.length}
+            <figcaption className="absolute inset-x-0 -bottom-9 text-center text-[15px] text-bg">
+              {current.caption}, <span className="num">{(index ?? 0) + 1}</span> of <span className="num">{shown.length}</span>
             </figcaption>
           </figure>
         </div>

@@ -2,17 +2,9 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { Menu, Moon, Search, Sun, X } from 'lucide-react'
-import { NAV } from '@/lib/site'
+import { NAV, SITE } from '@/lib/site'
 import { cn } from '@/lib/utils'
-
-const ACTIVE: Record<string, string> = {
-  gold: 'text-diary-gold bg-diary-gold/10 border-b-diary-gold',
-  cyan: 'text-pro-cyan bg-pro-cyan/10 border-b-pro-cyan',
-  violet: 'text-research-violet bg-research-violet/10 border-b-research-violet',
-  green: 'text-research-green bg-research-green/10 border-b-research-green',
-}
 
 type Theme = 'dark' | 'light'
 
@@ -26,26 +18,21 @@ export function setTheme(next: Theme) {
 }
 
 export function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
+
+const iconBtn =
+  'flex h-11 w-11 items-center justify-center rounded-sm text-ink transition-colors hover:bg-bg-2 active:bg-bg-3'
 
 export default function Navbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [theme, setThemeState] = useState<Theme | null>(null)
   const [mac, setMac] = useState(false)
-
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 300, damping: 30 })
 
   useEffect(() => {
     setThemeState(currentTheme())
     setMac(/Mac|iPhone|iPad/.test(navigator.platform))
-    const onScroll = () => setScrolled(window.scrollY > 16)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => setOpen(false), [pathname])
@@ -57,35 +44,23 @@ export default function Navbar() {
   }
 
   return (
-    <>
-      <motion.div
-        aria-hidden
-        style={{ scaleX: progress }}
-        className="no-print fixed left-0 right-0 top-0 z-[70] h-[2px] origin-left bg-research-green"
-      />
-
-      <nav
-        aria-label="Primary"
-        className={cn(
-          'no-print fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between px-5 transition-colors duration-300 md:px-10',
-          scrolled ? 'border-b border-line/10 bg-bg/85 backdrop-blur-xl' : 'bg-transparent'
-        )}
-      >
-        <Link href="/" className="font-serif text-lg italic text-strong transition-colors hover:text-diary-gold">
-          Aranya Ghosh
+    <header className="no-print sticky top-0 z-50 border-b-2 border-line bg-bg px-5 md:px-10">
+      <nav aria-label="Primary" className="mx-auto flex min-h-16 max-w-6xl items-center gap-4">
+        <Link href="/" className="mr-auto font-serif text-lg font-semibold tracking-tight text-strong no-underline">
+          {SITE.name}
         </Link>
 
-        <ul className="hidden border border-line/20 md:flex">
+        <ul className="hidden items-center gap-5 font-serif text-[15px] font-medium md:flex">
           {NAV.map((item) => {
             const active = pathname.startsWith(item.href)
             return (
-              <li key={item.href} className="border-r border-line/20 last:border-r-0">
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'block border-b-2 px-4 py-2 font-mono text-xs transition-colors',
-                    active ? ACTIVE[item.accent] : 'border-b-transparent text-muted hover:bg-line/5 hover:text-strong'
+                    'inline-block py-3 text-strong underline-offset-[0.3em]',
+                    active ? 'underline decoration-accent decoration-2' : 'no-underline hover:underline hover:decoration-accent'
                   )}
                 >
                   {item.label}
@@ -95,70 +70,80 @@ export default function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('open-palette'))}
-            className="hidden items-center gap-2 border border-line/20 px-3 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-line/40 hover:text-strong sm:flex"
-            aria-label="Open command palette"
+            className="hidden h-11 items-center gap-2 rounded-sm px-3 font-serif text-[15px] font-medium text-ink transition-colors hover:bg-bg-2 active:bg-bg-3 sm:flex"
+            aria-label="Search the site"
           >
-            <Search size={12} />
-            <span>{mac ? '⌘K' : 'Ctrl K'}</span>
+            <Search size={15} aria-hidden />
+            <span className="num text-[13px] text-muted">{mac ? '⌘K' : 'Ctrl K'}</span>
           </button>
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex h-8 w-8 items-center justify-center border border-line/20 text-muted transition-colors hover:border-line/40 hover:text-strong"
-            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            className={iconBtn}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
-            {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+            {theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
           </button>
+          <a
+            href={`mailto:${SITE.email}`}
+            className="ml-2 hidden py-3 font-serif text-[15px] font-medium text-strong underline decoration-accent lg:inline-block"
+          >
+            Write to me
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-8 w-8 items-center justify-center border border-line/20 text-muted hover:text-strong md:hidden"
+            className={cn(iconBtn, 'md:hidden')}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {open ? <X size={14} /> : <Menu size={14} />}
+            {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.18 }}
-            className="no-print fixed inset-x-0 top-16 z-40 border-b border-line/10 bg-bg-2/95 backdrop-blur-xl md:hidden"
-          >
+      {open && (
+        <div id="mobile-menu" className="-mx-5 border-t border-line/30 bg-bg px-5 md:hidden">
+          <ul className="mx-auto max-w-6xl font-serif text-lg font-medium">
             {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'block border-b border-line/10 px-6 py-4 font-mono text-sm',
-                  pathname.startsWith(item.href) ? 'bg-line/5 text-strong' : 'text-muted hover:text-strong'
-                )}
-              >
-                {item.label}
-              </Link>
+              <li key={item.href} className="border-b border-line/30">
+                <Link
+                  href={item.href}
+                  aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
+                  className={cn(
+                    'block py-3.5 text-strong no-underline',
+                    pathname.startsWith(item.href) && 'underline decoration-accent decoration-2'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false)
-                window.dispatchEvent(new Event('open-palette'))
-              }}
-              className="block w-full px-6 py-4 text-left font-mono text-sm text-muted hover:text-strong"
-            >
-              Search…
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            <li className="border-b border-line/30">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  window.dispatchEvent(new Event('open-palette'))
+                }}
+                className="block w-full py-3.5 text-left text-strong"
+              >
+                Search the site
+              </button>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.email}`} className="block py-3.5 text-strong underline decoration-accent">
+                Write to me
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   )
 }

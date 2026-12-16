@@ -2,134 +2,99 @@ import { cn } from '@/lib/utils'
 
 export type Accent = 'gold' | 'cyan' | 'violet' | 'green'
 
-/** Full class names so Tailwind can see them. One accent per "world". */
-export const ACCENT: Record<
-  Accent,
-  { text: string; label: string; border: string; hoverBorderL: string; hoverBorderT: string; hoverText: string; soft: string; glow: string; tagHover: string; badge: string }
-> = {
-  gold: {
-    text: 'text-diary-gold',
-    label: 'text-diary-amber',
-    border: 'border-diary-gold',
-    hoverBorderL: 'hover:border-l-diary-gold',
-    hoverBorderT: 'hover:border-t-diary-gold',
-    hoverText: 'group-hover:text-diary-gold',
-    soft: 'bg-diary-gold/10',
-    glow: 'rgb(var(--gold) / 0.08)',
-    tagHover: 'hover:border-diary-gold hover:text-diary-gold',
-    badge: 'border-diary-gold/60 bg-diary-gold/10 text-diary-gold',
-  },
-  cyan: {
-    text: 'text-pro-cyan',
-    label: 'text-pro-cyan',
-    border: 'border-pro-cyan',
-    hoverBorderL: 'hover:border-l-pro-cyan',
-    hoverBorderT: 'hover:border-t-pro-cyan',
-    hoverText: 'group-hover:text-pro-cyan',
-    soft: 'bg-pro-cyan/10',
-    glow: 'rgb(var(--cyan) / 0.08)',
-    tagHover: 'hover:border-pro-cyan hover:text-pro-cyan',
-    badge: 'border-pro-cyan/60 bg-pro-cyan/10 text-pro-cyan',
-  },
-  violet: {
-    text: 'text-research-violet',
-    label: 'text-research-violet',
-    border: 'border-research-violet',
-    hoverBorderL: 'hover:border-l-research-violet',
-    hoverBorderT: 'hover:border-t-research-violet',
-    hoverText: 'group-hover:text-research-violet',
-    soft: 'bg-research-violet/10',
-    glow: 'rgb(var(--violet) / 0.09)',
-    tagHover: 'hover:border-research-violet hover:text-research-violet',
-    badge: 'border-research-violet/60 bg-research-violet/10 text-research-violet',
-  },
-  green: {
-    text: 'text-research-green',
-    label: 'text-research-green',
-    border: 'border-research-green',
-    hoverBorderL: 'hover:border-l-research-green',
-    hoverBorderT: 'hover:border-t-research-green',
-    hoverText: 'group-hover:text-research-green',
-    soft: 'bg-research-green/10',
-    glow: 'rgb(var(--green) / 0.07)',
-    tagHover: 'hover:border-research-green hover:text-research-green',
-    badge: 'border-research-green/60 bg-research-green/10 text-research-green',
-  },
+type AccentClasses = {
+  text: string
+  label: string
+  border: string
+  hoverBorderL: string
+  hoverBorderT: string
+  hoverText: string
+  soft: string
+  glow: string
+  tagHover: string
+  badge: string
 }
 
-export function SectionLabel({ children, accent = 'green' }: { children: React.ReactNode; accent?: Accent }) {
-  return <div className={cn('section-label', ACCENT[accent].label)}>{'// '}{children}</div>
+/**
+ * Almanac has one accent, a chart magenta kept under 5% of a screen. The four
+ * section names stay so pages keep their props, but they all resolve to ink,
+ * rules and that one magenta, used for state (hover, current) and the figure
+ * a page points at.
+ */
+const ONE: AccentClasses = {
+  text: 'text-strong',
+  label: '',
+  border: 'border-line',
+  hoverBorderL: 'hover:border-l-accent',
+  hoverBorderT: 'hover:border-t-accent',
+  hoverText: 'group-hover:underline group-hover:decoration-accent group-hover:decoration-2',
+  soft: 'bg-bg-2',
+  glow: 'transparent',
+  tagHover: '',
+  badge: 'border-line/60 text-strong',
+}
+
+export const ACCENT: Record<Accent, AccentClasses> = { gold: ONE, cyan: ONE, violet: ONE, green: ONE }
+
+/** A label over a block: sentence case, muted, over the firm rule. */
+export function SectionLabel({ children }: { children: React.ReactNode; accent?: Accent }) {
+  return <div className="section-label">{children}</div>
 }
 
 export function SectionHeading({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={cn('mb-6 font-serif text-2xl font-bold text-strong md:text-3xl', className)}>{children}</h2>
+  return (
+    <h2 className={cn('mb-6 border-b-2 border-line pb-3 font-serif text-[clamp(1.75rem,3.6vw,3rem)] font-semibold leading-[1.05]', className)}>
+      {children}
+    </h2>
+  )
 }
 
-/** Page header with an ambient glow. */
+/** Page header: the title on the paper, one sentence under it, the firm rule below. */
 export function PageHero({
-  accent,
   eyebrow,
   title,
   subtitle,
   children,
 }: {
-  accent: Accent
+  accent?: Accent
   eyebrow?: string
   title: React.ReactNode
   subtitle?: string
   children?: React.ReactNode
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-line/10 px-6 py-20 md:px-12">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-20 -top-20 h-[520px] w-[520px] rounded-full"
-        style={{ background: `radial-gradient(circle, ${ACCENT[accent].glow} 0%, transparent 70%)` }}
-      />
-      <div className="relative">
-        {eyebrow && <p className="mb-2 font-mono text-xs text-muted">{eyebrow}</p>}
-        <h1 className="mb-3 font-serif text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[0.95] text-strong">{title}</h1>
-        {subtitle && <p className="max-w-2xl text-sm text-muted">{subtitle}</p>}
+    <header className="border-b-2 border-line px-5 pb-12 pt-14 md:px-10 md:pb-16 md:pt-20">
+      <div className="mx-auto max-w-6xl">
+        {eyebrow && <p className="mb-3 text-[15px] font-medium text-muted first-letter:uppercase">{eyebrow}</p>}
+        <h1 className="font-serif text-[clamp(2.75rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{title}</h1>
+        {subtitle && <p className="mt-5 max-w-2xl text-[clamp(1.15rem,1.8vw,1.35rem)] leading-snug text-ink">{subtitle}</p>}
         {children}
       </div>
     </header>
   )
 }
 
-/** Hairline-gridded container: children should use `Cell` (or set their own bg-bg-2). */
+/** Rows parted by hairlines under a firm rule. Children should use `Cell`. */
 export function Panel({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn('grid gap-px border border-line/10 bg-line/10', className)}>{children}</div>
+  return <div className={cn('grid gap-x-10 border-t-2 border-line', className)}>{children}</div>
 }
 
 export function Cell({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn('bg-bg-2 p-5 transition-colors hover:bg-bg-3', className)}>{children}</div>
+  return <div className={cn('border-b border-line/30 py-6', className)}>{children}</div>
 }
 
-export function Tag({ children, accent }: { children: React.ReactNode; accent?: Accent }) {
-  return (
-    <span
-      className={cn(
-        'inline-block border border-line/15 px-2 py-0.5 font-mono text-[11px] text-muted transition-colors',
-        accent ? ACCENT[accent].tagHover : 'hover:border-line/30 hover:text-strong'
-      )}
-    >
-      {children}
-    </span>
-  )
+export function Tag({ children }: { children: React.ReactNode; accent?: Accent }) {
+  return <span className="inline-block rounded-sm border border-line/40 px-2 py-0.5 text-[13px] leading-snug text-ink">{children}</span>
 }
 
-export function Badge({ children, accent }: { children: React.ReactNode; accent: Accent }) {
-  return (
-    <span className={cn('inline-block border px-2.5 py-1 font-mono text-[11px]', ACCENT[accent].badge)}>
-      {children}
-    </span>
-  )
+/** Data written in capitals ("INCOMING") reads in sentence case here. */
+const sentence = (n: React.ReactNode) =>
+  typeof n === 'string' && /^[A-Z][A-Z ]+$/.test(n) ? n.charAt(0) + n.slice(1).toLowerCase() : n
+
+export function Badge({ children }: { children: React.ReactNode; accent?: Accent }) {
+  return <span className="inline-block rounded-sm border border-line/60 px-2 py-0.5 text-[13px] font-medium leading-snug text-strong">{sentence(children)}</span>
 }
 
 export function EmptyState({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="border border-dashed border-line/20 bg-bg-2 p-8 text-center font-mono text-xs leading-relaxed text-muted">
-      {children}
-    </div>
-  )
+  return <div className="border-t-2 border-line bg-bg-2 p-8 text-center text-[15px] leading-relaxed text-ink">{children}</div>
 }

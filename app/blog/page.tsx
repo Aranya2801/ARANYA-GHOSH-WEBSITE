@@ -12,8 +12,8 @@ export default function BlogPage() {
   const entries = getSummaries('blog')
   return (
     <>
-      <PageHero accent="green" eyebrow="blog" title={<>Notes &amp; write-ups</>} subtitle="Things I am learning, written down." />
-      <div className="mx-auto max-w-4xl px-6 py-16">
+      <PageHero eyebrow="Blog" title="Notes and write-ups" subtitle="Things I am learning, written down." />
+      <div className="mx-auto max-w-[77rem] px-5 py-16 md:px-10 md:py-24">
         <EntryList
           entries={entries}
           accent="green"

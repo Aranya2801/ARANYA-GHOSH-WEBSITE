@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import EntryList from '@/components/EntryList'
 import Gallery from '@/components/Gallery'
-import { PageHero, SectionLabel, Panel, Cell, EmptyState } from '@/components/ui'
-import { FadeUp } from '@/components/ui/motion'
+import { PageHero, SectionHeading, EmptyState } from '@/components/ui'
 import { CHAPTERS, HOBBIES, FAV_MOVIES, FAV_SONGS } from '@/lib/data'
 import { getSummaries } from '@/lib/content'
 import { getPhotos } from '@/lib/photos'
@@ -18,11 +17,13 @@ export default function DiaryPage() {
 
   return (
     <>
-      <PageHero accent="gold" eyebrow="diary" title={<>The diary</>} subtitle="School, college, photos and whatever else." />
+      <PageHero eyebrow="Diary" title="The diary" subtitle="School, college, photos and whatever else." />
 
-      <div className="mx-auto max-w-6xl space-y-20 px-6 py-16 md:px-12">
-        <section>
-          <SectionLabel accent="gold">journal</SectionLabel>
+      <div className="mx-auto max-w-[77rem] space-y-24 px-5 py-16 md:space-y-32 md:px-10 md:py-24">
+        <section aria-labelledby="journal">
+          <SectionHeading>
+            <span id="journal">Journal</span>
+          </SectionHeading>
           
           <EntryList
             entries={entries}
@@ -31,26 +32,30 @@ export default function DiaryPage() {
           />
         </section>
 
-        <section>
-          <SectionLabel accent="gold">life chapters</SectionLabel>
-          <ol className="relative border-l border-line/20 pl-6">
-            {CHAPTERS.map((c, i) => (
-              <li key={c.year} className="relative pb-10 last:pb-0">
-                <span aria-hidden className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 bg-diary-gold" />
-                <FadeUp delay={i * 0.03}>
-                  <div className="font-mono text-xs text-diary-amber">
-                    {c.year} · {c.era}
-                  </div>
-                  <h3 className="mt-1 font-serif text-xl font-bold text-strong">{c.title}</h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{c.body}</p>
-                </FadeUp>
+        <section aria-labelledby="chapters">
+          <SectionHeading>
+            <span id="chapters">Life chapters</span>
+          </SectionHeading>
+          <ol>
+            {CHAPTERS.map((c) => (
+              <li key={c.year} className="grid gap-2 border-b border-line/30 py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10">
+                <p className="text-[15px] text-muted">
+                  <span className="num block text-strong">{c.year}</span>
+                  {c.era}
+                </p>
+                <div>
+                  <h3 className="font-serif text-[clamp(1.25rem,2.2vw,1.6rem)] font-semibold leading-tight">{c.title}</h3>
+                  <p className="mt-2 max-w-[62ch] leading-relaxed text-ink">{c.body}</p>
+                </div>
               </li>
             ))}
           </ol>
         </section>
 
-        <section>
-          <SectionLabel accent="gold">photos</SectionLabel>
+        <section aria-labelledby="photos">
+          <SectionHeading>
+            <span id="photos">Photos</span>
+          </SectionHeading>
           {photos.length > 0 ? (
             <Gallery photos={photos} categories={categories} />
           ) : (
@@ -60,29 +65,33 @@ export default function DiaryPage() {
           )}
         </section>
 
-        <section>
-          <SectionLabel accent="gold">hobbies</SectionLabel>
-          <Panel className="md:grid-cols-3">
+        <section aria-labelledby="hobbies">
+          <SectionHeading>
+            <span id="hobbies">Hobbies</span>
+          </SectionHeading>
+          <dl className="grid md:grid-cols-3 md:gap-x-10">
             {HOBBIES.map((h) => (
-              <Cell key={h.title}>
-                <h3 className="font-serif text-lg font-bold text-strong">{h.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{h.body}</p>
-              </Cell>
+              <div key={h.title} className="border-b border-line/30 py-5">
+                <dt className="font-serif text-lg font-semibold text-strong">{h.title}</dt>
+                <dd className="mt-2 leading-relaxed text-ink">{h.body}</dd>
+              </div>
             ))}
-          </Panel>
+          </dl>
         </section>
 
         {(FAV_SONGS.length > 0 || FAV_MOVIES.length > 0) && (
-          <section>
-            <SectionLabel accent="gold">favourites</SectionLabel>
+          <section aria-labelledby="favourites">
+            <SectionHeading>
+            <span id="favourites">Favourites</span>
+          </SectionHeading>
             <div className="grid gap-8 md:grid-cols-2">
               {FAV_SONGS.length > 0 && (
                 <div>
-                  <h3 className="mb-3 font-serif text-lg font-bold text-strong">Songs</h3>
-                  <ul className="divide-y divide-line/10 border border-line/10">
+                  <h3 className="mb-0 border-b-2 border-line pb-2 font-serif text-lg font-semibold">Songs</h3>
+                  <ul>
                     {FAV_SONGS.map((s) => (
-                      <li key={s.title} className="bg-bg-2 px-4 py-3 text-sm">
-                        <span className="text-strong">{s.title}</span> <span className="text-muted">— {s.artist}</span>
+                      <li key={s.title} className="border-b border-line/30 py-3">
+                        <span className="text-strong">{s.title}</span> <span className="text-muted">by {s.artist}</span>
                       </li>
                     ))}
                   </ul>
@@ -90,12 +99,12 @@ export default function DiaryPage() {
               )}
               {FAV_MOVIES.length > 0 && (
                 <div>
-                  <h3 className="mb-3 font-serif text-lg font-bold text-strong">Movies</h3>
-                  <ul className="divide-y divide-line/10 border border-line/10">
+                  <h3 className="mb-0 border-b-2 border-line pb-2 font-serif text-lg font-semibold">Movies</h3>
+                  <ul>
                     {FAV_MOVIES.map((m) => (
-                      <li key={m.title} className="bg-bg-2 px-4 py-3 text-sm">
+                      <li key={m.title} className="border-b border-line/30 py-3">
                         <span className="text-strong">{m.title}</span>
-                        {m.note && <span className="text-muted"> — {m.note}</span>}
+                        {m.note && <span className="text-muted">. {m.note}</span>}
                       </li>
                     ))}
                   </ul>
