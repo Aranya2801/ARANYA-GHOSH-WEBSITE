@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Hero, { type World } from '@/components/Hero'
 import { SectionLabel, Tag } from '@/components/ui'
-import { FadeUp } from '@/components/ui/motion'
 import { STATS } from '@/lib/data'
 import { getLatest } from '@/lib/content'
 import { formatDate } from '@/lib/utils'
@@ -21,8 +20,9 @@ export default function Home() {
       <Hero
         name={SITE.name}
         tagline={SITE.tagline}
-        blurb="GATE 2026 AIR 3 in Data Science & AI. Machine-learning researcher, former intern at IIT Kharagpur and IIIT Nagpur, heading to Rutgers Business School for an MS in Information Technology & Analytics."
-        stats={STATS}
+        blurb="Machine-learning researcher, former intern at IIT Kharagpur and IIIT Nagpur, heading to Rutgers Business School for an MS in Information Technology & Analytics."
+        email={SITE.email}
+        results={STATS}
         worlds={WORLDS}
       />
 
@@ -30,16 +30,14 @@ export default function Home() {
         <section className="border-t border-line/10 px-6 py-16 md:px-12">
           <div className="mx-auto max-w-6xl">
             <SectionLabel>latest writing</SectionLabel>
-            <div className="grid gap-px border border-line/10 bg-line/10 md:grid-cols-2">
-              {latest.map((e, i) => (
-                <FadeUp key={`${e.kind}-${e.slug}`} delay={i * 0.05} className="bg-bg-2">
+            <div className={`grid gap-px border border-line/10 bg-line/10 ${latest.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {latest.map((e) => (
+                <div key={`${e.kind}-${e.slug}`} className="bg-bg-2">
                   <Link href={`/${e.kind}/${e.slug}`} className="group block h-full p-6 transition-colors hover:bg-bg-3">
-                    <div className="mb-2 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted">
-                      <span>{e.kind}</span>
-                      <span aria-hidden>·</span>
-                      <time dateTime={e.date}>{formatDate(e.date)}</time>
-                    </div>
-                    <h3 className="font-serif text-xl font-bold text-strong group-hover:text-research-green">{e.title}</h3>
+                    <p className="mb-2 font-mono text-xs text-muted">
+                      <span className="capitalize">{e.kind}</span>, <time dateTime={e.date}>{formatDate(e.date)}</time>
+                    </p>
+                    <h3 className="font-serif text-xl font-bold text-strong group-hover:underline">{e.title}</h3>
                     {e.excerpt && <p className="mt-2 text-sm leading-relaxed text-muted">{e.excerpt}</p>}
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {e.tags.slice(0, 3).map((t) => (
@@ -47,7 +45,7 @@ export default function Home() {
                       ))}
                     </div>
                   </Link>
-                </FadeUp>
+                </div>
               ))}
             </div>
           </div>

@@ -1,8 +1,7 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { Mail } from 'lucide-react'
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { ACCENT, type Accent } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
@@ -14,92 +13,25 @@ export interface World {
   accent: Accent
 }
 
-/** Ambient particle field. Pauses when the tab is hidden and is skipped entirely under reduced motion. */
-function Particles() {
-  const ref = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = ref.current
-    if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    let w = 0
-    let h = 0
-    let raf = 0
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const resize = () => {
-      w = canvas.clientWidth
-      h = canvas.clientHeight
-      canvas.width = w * dpr
-      canvas.height = h * dpr
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    }
-    resize()
-    const count = w < 640 ? 28 : 60
-    const pts = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-    }))
-
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h)
-      const style = getComputedStyle(document.documentElement)
-      const rgb = style.getPropertyValue('--cyan').trim() || '56 217 245'
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i]
-        p.x = (p.x + p.vx + w) % w
-        p.y = (p.y + p.vy + h) % h
-        ctx.fillStyle = `rgb(${rgb} / 0.55)`
-        ctx.fillRect(p.x, p.y, 1.5, 1.5)
-        for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j]
-          const d = Math.hypot(p.x - q.x, p.y - q.y)
-          if (d < 110) {
-            ctx.strokeStyle = `rgb(${rgb} / ${0.12 * (1 - d / 110)})`
-            ctx.beginPath()
-            ctx.moveTo(p.x, p.y)
-            ctx.lineTo(q.x, q.y)
-            ctx.stroke()
-          }
-        }
-      }
-      raf = requestAnimationFrame(draw)
-    }
-    const onVis = () => {
-      cancelAnimationFrame(raf)
-      if (!document.hidden) raf = requestAnimationFrame(draw)
-    }
-    raf = requestAnimationFrame(draw)
-    document.addEventListener('visibilitychange', onVis)
-    window.addEventListener('resize', resize)
-    return () => {
-      cancelAnimationFrame(raf)
-      document.removeEventListener('visibilitychange', onVis)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-
-  return <canvas ref={ref} aria-hidden className="absolute inset-0 h-full w-full opacity-70" />
+export interface Result {
+  label: string
+  value: string
+  detail?: string
+  rank?: boolean
 }
 
-function WorldCard({ world, index }: { world: World; index: number }) {
+function WorldCard({ world }: { world: World }) {
+  const still = useReducedMotion()
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 200, damping: 20 })
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-5, 5]), { stiffness: 200, damping: 20 })
-  const a = ACCENT[world.accent]
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 200, damping: 20 })
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-4, 4]), { stiffness: 200, damping: 20 })
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.25 + index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse') return
+        if (still || e.pointerType !== 'mouse') return
         const r = e.currentTarget.getBoundingClientRect()
         mx.set((e.clientX - r.left) / r.width - 0.5)
         my.set((e.clientY - r.top) / r.height - 0.5)
@@ -111,15 +43,14 @@ function WorldCard({ world, index }: { world: World; index: number }) {
     >
       <Link
         href={world.href}
-        className={cn('group relative block h-full overflow-hidden border border-line/15 border-t-2 border-t-transparent bg-bg-2/80 p-6 backdrop-blur transition-colors', a.hoverBorderT)}
+        className={cn(
+          'block h-full border border-line/15 border-t-2 border-t-transparent bg-bg-2 p-6 transition-colors',
+          ACCENT[world.accent].hoverBorderT
+        )}
       >
-        <div className={cn('mb-4 font-mono text-[10px] uppercase tracking-widest', a.label)}>0{index + 1}</div>
-        <h2 className="font-serif text-2xl font-black text-strong">{world.title}</h2>
-        <p className={cn('mt-1 text-sm italic', a.text)}>{world.tagline}</p>
-        <p className="mt-4 text-xs leading-relaxed text-muted">{world.desc}</p>
-        <span className={cn('mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted transition-colors', a.hoverText)}>
-          Enter <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" aria-hidden />
-        </span>
+        <h2 className="font-serif text-2xl font-bold text-strong">{world.title}</h2>
+        <p className="mt-1 text-sm text-ink">{world.tagline}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{world.desc}</p>
       </Link>
     </motion.div>
   )
@@ -129,52 +60,69 @@ export default function Hero({
   name,
   tagline,
   blurb,
-  stats,
+  email,
+  results,
   worlds,
 }: {
   name: string
   tagline: string
   blurb: string
-  stats: { value: string; label: string }[]
+  email: string
+  results: Result[]
   worlds: World[]
 }) {
   return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-16 md:px-12 md:pt-24">
-      <Particles />
-      <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden />
-      <div className="relative mx-auto max-w-6xl">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.05 }} className="mb-4 font-mono text-[11px] uppercase tracking-widest text-pro-cyan">
-          {tagline}
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[clamp(3rem,10vw,8rem)] font-black leading-[0.9] text-strong"
-        >
-          {name.split(' ')[0]}
-          <br />
-          <span className="text-gradient-pro italic">{name.split(' ').slice(1).join(' ')}</span>
-        </motion.h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-          {blurb}
-        </motion.p>
-
-        <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-serif text-3xl font-black text-strong">{s.value}</dd>
-              <dd className="font-mono text-[10px] uppercase tracking-widest text-muted">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {worlds.map((w, i) => (
-            <WorldCard key={w.href} world={w} index={i} />
-          ))}
+    <section className="px-6 pb-20 pt-14 md:px-12 md:pt-20">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
+        <div>
+          <p className="mb-4 font-mono text-xs text-muted">{tagline}</p>
+          <h1 className="font-serif text-[clamp(3rem,9vw,7rem)] font-bold leading-[0.92] text-strong [overflow-wrap:break-word]">
+            {name}
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-ink md:text-lg">{blurb}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex min-h-11 items-center gap-2 border border-pro-cyan bg-pro-cyan/10 px-5 font-mono text-[13px] text-pro-cyan transition-colors hover:bg-pro-cyan/20"
+            >
+              <Mail size={14} aria-hidden /> Email me
+            </a>
+            <Link
+              href="/professional"
+              className="inline-flex min-h-11 items-center border border-line/25 px-5 font-mono text-[13px] text-ink transition-colors hover:border-line/50 hover:text-strong"
+            >
+              CV
+            </Link>
+          </div>
         </div>
+
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">Results</caption>
+          <tbody>
+            {results.map((r) => (
+              <tr key={r.label} className="border-t border-line/15 last:border-b">
+                <th scope="row" className="py-3 pr-4 align-baseline text-sm font-normal text-ink">
+                  {r.label}
+                  {r.detail && <span className="mt-0.5 block font-mono text-xs text-muted">{r.detail}</span>}
+                </th>
+                <td
+                  className={cn(
+                    'whitespace-nowrap py-3 text-right align-baseline font-serif text-2xl font-bold tabular-nums md:text-3xl',
+                    r.rank ? 'text-pro-cyan' : 'text-strong'
+                  )}
+                >
+                  {r.value}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mx-auto mt-16 grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {worlds.map((w) => (
+          <WorldCard key={w.href} world={w} />
+        ))}
       </div>
     </section>
   )

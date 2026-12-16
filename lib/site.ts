@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Aranya Ghosh',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aranyaghosh.org',
-  tagline: 'AI researcher · engineer · PhD aspirant',
+  tagline: 'AI researcher and engineer, working towards a PhD',
   description:
     'GATE 2026 AIR 3 (DS & AI) · MS-MITA at Rutgers Business School · ML/AI researcher · IIT Kharagpur & IIIT Nagpur alum',
   email: 'aranyaghoshriku2801@gmail.com',

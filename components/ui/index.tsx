@@ -66,7 +66,7 @@ export function SectionLabel({ children, accent = 'green' }: { children: React.R
 }
 
 export function SectionHeading({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={cn('mb-6 font-serif text-2xl font-black text-strong md:text-3xl', className)}>{children}</h2>
+  return <h2 className={cn('mb-6 font-serif text-2xl font-bold text-strong md:text-3xl', className)}>{children}</h2>
 }
 
 /** Page header with an ambient glow. */
@@ -91,9 +91,9 @@ export function PageHero({
         style={{ background: `radial-gradient(circle, ${ACCENT[accent].glow} 0%, transparent 70%)` }}
       />
       <div className="relative">
-        {eyebrow && <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-muted">{eyebrow}</p>}
-        <h1 className="mb-3 font-serif text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.95] text-strong">{title}</h1>
-        {subtitle && <p className="max-w-2xl font-mono text-xs tracking-wide text-muted">{subtitle}</p>}
+        {eyebrow && <p className="mb-2 font-mono text-xs text-muted">{eyebrow}</p>}
+        <h1 className="mb-3 font-serif text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[0.95] text-strong">{title}</h1>
+        {subtitle && <p className="max-w-2xl text-sm text-muted">{subtitle}</p>}
         {children}
       </div>
     </header>
@@ -113,7 +113,7 @@ export function Tag({ children, accent }: { children: React.ReactNode; accent?: 
   return (
     <span
       className={cn(
-        'inline-block border border-line/15 px-2 py-0.5 font-mono text-[10px] text-muted transition-colors',
+        'inline-block border border-line/15 px-2 py-0.5 font-mono text-[11px] text-muted transition-colors',
         accent ? ACCENT[accent].tagHover : 'hover:border-line/30 hover:text-strong'
       )}
     >
@@ -124,7 +124,7 @@ export function Tag({ children, accent }: { children: React.ReactNode; accent?: 
 
 export function Badge({ children, accent }: { children: React.ReactNode; accent: Accent }) {
   return (
-    <span className={cn('inline-block border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest', ACCENT[accent].badge)}>
+    <span className={cn('inline-block border px-2.5 py-1 font-mono text-[11px]', ACCENT[accent].badge)}>
       {children}
     </span>
   )

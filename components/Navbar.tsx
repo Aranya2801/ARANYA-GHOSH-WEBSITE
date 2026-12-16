@@ -84,7 +84,7 @@ export default function Navbar() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'block border-b-2 px-4 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors',
+                    'block border-b-2 px-4 py-2 font-mono text-xs transition-colors',
                     active ? ACTIVE[item.accent] : 'border-b-transparent text-muted hover:bg-line/5 hover:text-strong'
                   )}
                 >

@@ -35,12 +35,13 @@ export interface Chapter {
   body: string
 }
 
-export const STATS = [
-  { value: '9.22', label: 'BTech CGPA' },
-  { value: 'AIR 3', label: 'GATE DS & AI' },
-  { value: 'AIR 147', label: 'GATE CS & IT' },
-  { value: '3', label: 'Research internships' },
-  { value: String(ALL_PROJECTS.length), label: 'GitHub projects' },
+/** The home page scorecard. `rank` rows carry the accent colour. */
+export const STATS: { label: string; value: string; detail?: string; rank?: boolean }[] = [
+  { label: 'GATE 2026, Data Science & AI', value: 'AIR 3', detail: '81.33 / 100', rank: true },
+  { label: 'GATE 2026, CS & IT', value: 'AIR 147', detail: '73.89 / 100', rank: true },
+  { label: 'BTech IT, KIIT University', value: '9.22', detail: 'CGPA out of 10' },
+  { label: 'Research internships', value: '3', detail: 'IIT Kharagpur, IIIT Nagpur, KIIT' },
+  { label: 'Projects on GitHub', value: String(ALL_PROJECTS.length) },
 ]
 
 export const EDUCATION = [
