@@ -21,10 +21,10 @@ export interface ListEntry {
 const fmt = (iso: string) => new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(iso))
 
 const ACTIVE_CHIP: Record<Accent, string> = {
-  gold: 'border-diary-gold bg-diary-gold/10 text-diary-gold',
-  cyan: 'border-pro-cyan bg-pro-cyan/10 text-pro-cyan',
-  violet: 'border-research-violet bg-research-violet/10 text-research-violet',
-  green: 'border-research-green bg-research-green/10 text-research-green',
+  gold: 'border-diary-gold bg-diary-gold/10 text-strong',
+  cyan: 'border-pro-cyan bg-pro-cyan/10 text-strong',
+  violet: 'border-research-violet bg-research-violet/10 text-strong',
+  green: 'border-research-green bg-research-green/10 text-strong',
 }
 
 export default function EntryList({
@@ -78,7 +78,7 @@ export default function EntryList({
                   aria-pressed={on}
                   onClick={() => setTag(t === 'All' ? null : t)}
                   className={cn(
-                    'border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest transition-colors',
+                    'border px-2.5 py-1 font-mono text-[11px] transition-colors',
                     on ? ACTIVE_CHIP[accent] : 'border-line/20 text-muted hover:text-strong'
                   )}
                 >
@@ -100,7 +100,7 @@ export default function EntryList({
                 href={`/${e.kind}/${e.slug}`}
                 className={cn('group block border-l-2 border-l-transparent bg-bg-2 p-6 transition-colors hover:bg-bg-3', ACCENT[accent].hoverBorderL)}
               >
-                <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-widest text-muted">
+                <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-muted">
                   <time dateTime={e.date}>{fmt(e.date)}</time>
                   <span aria-hidden>·</span>
                   <span>{e.readTime} min read</span>

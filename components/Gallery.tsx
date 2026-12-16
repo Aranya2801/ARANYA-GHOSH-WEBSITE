@@ -53,7 +53,7 @@ export default function Gallery({ photos, categories }: { photos: GalleryPhoto[]
             aria-pressed={cat === c}
             onClick={() => setCat(c)}
             className={cn(
-              'border px-3 py-1 font-mono text-[10px] uppercase tracking-widest transition-colors',
+              'border px-3 py-1 font-mono text-[11px] transition-colors',
               cat === c ? 'border-diary-gold bg-diary-gold/10 text-diary-gold' : 'border-line/20 text-muted hover:text-strong'
             )}
           >
@@ -78,7 +78,7 @@ export default function Gallery({ photos, categories }: { photos: GalleryPhoto[]
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-left font-mono text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-left font-mono text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 {p.caption}
               </span>
             </button>

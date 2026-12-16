@@ -18,7 +18,7 @@ export default function DiaryPage() {
 
   return (
     <>
-      <PageHero accent="gold" eyebrow="diary" title={<>The <span className="text-gradient-diary italic">diary</span></>} subtitle="School, college, photos and whatever else." />
+      <PageHero accent="gold" eyebrow="diary" title={<>The diary</>} subtitle="School, college, photos and whatever else." />
 
       <div className="mx-auto max-w-6xl space-y-20 px-6 py-16 md:px-12">
         <section>
@@ -38,7 +38,7 @@ export default function DiaryPage() {
               <li key={c.year} className="relative pb-10 last:pb-0">
                 <span aria-hidden className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 bg-diary-gold" />
                 <FadeUp delay={i * 0.03}>
-                  <div className="font-mono text-[11px] uppercase tracking-widest text-diary-amber">
+                  <div className="font-mono text-xs text-diary-amber">
                     {c.year} · {c.era}
                   </div>
                   <h3 className="mt-1 font-serif text-xl font-bold text-strong">{c.title}</h3>

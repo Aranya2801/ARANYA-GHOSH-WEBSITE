@@ -18,7 +18,7 @@ export default function ProjectsPage() {
       <PageHero
         accent="cyan"
         eyebrow="github"
-        title={<>All <span className="text-gradient-pro italic">projects</span></>}
+        title={<>All projects</>}
         subtitle={`My public repos, ${ALL_PROJECTS.length} of them, one line each. Many started as a class or weekend project and grew into a question I wanted answered properly.`}
       >
         <a
@@ -35,7 +35,7 @@ export default function ProjectsPage() {
         {featured.length > 0 && (
           <section>
             <SectionLabel accent="cyan">start here</SectionLabel>
-            <ul className="grid gap-px border border-line/10 bg-line/10 md:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid grid-cols-1 [overflow-wrap:anywhere] gap-px border border-line/10 bg-line/10 md:grid-cols-2 lg:grid-cols-4">
               {featured.map((p) => (
                 <li key={p.repo} className="bg-bg-2">
                   <a
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
                     rel="noopener noreferrer"
                     className="group block h-full border-t-2 border-t-transparent p-5 transition-colors hover:border-t-pro-cyan hover:bg-bg-3"
                   >
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-muted">{p.category}</div>
+                    <div className="font-mono text-[11px] text-muted">{p.category}</div>
                     <h3 className="mt-1 font-serif text-lg font-bold text-strong group-hover:text-pro-cyan">{p.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
                   </a>

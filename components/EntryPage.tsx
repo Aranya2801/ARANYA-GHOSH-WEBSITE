@@ -21,11 +21,11 @@ export default function EntryPage({ entry, accent, backHref, backLabel }: { entr
   return (
     <article className="mx-auto max-w-3xl px-6 py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Link href={backHref} className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted hover:text-strong">
+      <Link href={backHref} className="mb-8 inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-strong">
         <ArrowLeft size={12} aria-hidden /> {backLabel}
       </Link>
       <header className="mb-10 border-b border-line/10 pb-8">
-        <div className={cn('mb-3 flex flex-wrap gap-x-3 font-mono text-[11px] uppercase tracking-widest', ACCENT[accent].label)}>
+        <div className={cn('mb-3 flex flex-wrap gap-x-3 font-mono text-xs', ACCENT[accent].label)}>
           <time dateTime={entry.date}>{formatDate(entry.date, { month: 'long' })}</time>
           <span aria-hidden>·</span>
           <span>{entry.readTime} min read</span>
@@ -36,7 +36,7 @@ export default function EntryPage({ entry, accent, backHref, backLabel }: { entr
             </>
           )}
         </div>
-        <h1 className="font-serif text-4xl font-black leading-tight text-strong md:text-5xl">{entry.title}</h1>
+        <h1 className="font-serif text-4xl font-bold leading-tight text-strong md:text-5xl">{entry.title}</h1>
         {entry.tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {entry.tags.map((t) => (

@@ -62,7 +62,7 @@ export default function ProjectExplorer({ projects }: { projects: RepoProject[] 
                 {c}
                 <span className="font-mono text-[11px] font-normal text-muted">{ps.length}</span>
               </h2>
-              <ul className="grid gap-px border border-line/10 bg-line/10 md:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 [overflow-wrap:anywhere] gap-px border border-line/10 bg-line/10 md:grid-cols-2 lg:grid-cols-3">
                 {ps.map((p) => (
                   <li key={p.repo} className="bg-bg-2">
                     <a
@@ -76,7 +76,7 @@ export default function ProjectExplorer({ projects }: { projects: RepoProject[] 
                         <ArrowUpRight size={14} className="mt-1 shrink-0 text-muted" aria-hidden />
                       </div>
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.summary}</p>
-                      <div className="mt-4 flex items-center justify-between gap-3 font-mono text-[10px] text-muted">
+                      <div className="mt-4 flex items-center justify-between gap-3 font-mono text-[11px] text-muted">
                         <span className="truncate" title={p.repo}>{p.repo}</span>
                         <span className="shrink-0">{p.language}</span>
                       </div>
@@ -99,7 +99,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        'border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest transition-colors',
+        'border px-2.5 py-1 font-mono text-[11px] transition-colors',
         on ? 'border-pro-cyan bg-pro-cyan/10 text-pro-cyan' : 'border-line/20 text-muted hover:text-strong'
       )}
     >

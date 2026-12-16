@@ -12,7 +12,7 @@ export default function BlogPage() {
   const entries = getSummaries('blog')
   return (
     <>
-      <PageHero accent="green" eyebrow="blog" title={<>Notes &amp; <span className="text-gradient-research italic">write-ups</span></>} subtitle="Things I am learning, written down." />
+      <PageHero accent="green" eyebrow="blog" title={<>Notes &amp; write-ups</>} subtitle="Things I am learning, written down." />
       <div className="mx-auto max-w-4xl px-6 py-16">
         <EntryList
           entries={entries}

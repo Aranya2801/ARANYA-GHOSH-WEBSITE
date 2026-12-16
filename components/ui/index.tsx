@@ -5,7 +5,7 @@ export type Accent = 'gold' | 'cyan' | 'violet' | 'green'
 /** Full class names so Tailwind can see them. One accent per "world". */
 export const ACCENT: Record<
   Accent,
-  { text: string; label: string; border: string; hoverBorderL: string; hoverBorderT: string; hoverText: string; soft: string; gradient: string; glow: string; tagHover: string; badge: string }
+  { text: string; label: string; border: string; hoverBorderL: string; hoverBorderT: string; hoverText: string; soft: string; glow: string; tagHover: string; badge: string }
 > = {
   gold: {
     text: 'text-diary-gold',
@@ -15,7 +15,6 @@ export const ACCENT: Record<
     hoverBorderT: 'hover:border-t-diary-gold',
     hoverText: 'group-hover:text-diary-gold',
     soft: 'bg-diary-gold/10',
-    gradient: 'text-gradient-diary',
     glow: 'rgb(var(--gold) / 0.08)',
     tagHover: 'hover:border-diary-gold hover:text-diary-gold',
     badge: 'border-diary-gold/60 bg-diary-gold/10 text-diary-gold',
@@ -28,7 +27,6 @@ export const ACCENT: Record<
     hoverBorderT: 'hover:border-t-pro-cyan',
     hoverText: 'group-hover:text-pro-cyan',
     soft: 'bg-pro-cyan/10',
-    gradient: 'text-gradient-pro',
     glow: 'rgb(var(--cyan) / 0.08)',
     tagHover: 'hover:border-pro-cyan hover:text-pro-cyan',
     badge: 'border-pro-cyan/60 bg-pro-cyan/10 text-pro-cyan',
@@ -41,7 +39,6 @@ export const ACCENT: Record<
     hoverBorderT: 'hover:border-t-research-violet',
     hoverText: 'group-hover:text-research-violet',
     soft: 'bg-research-violet/10',
-    gradient: 'text-gradient-research',
     glow: 'rgb(var(--violet) / 0.09)',
     tagHover: 'hover:border-research-violet hover:text-research-violet',
     badge: 'border-research-violet/60 bg-research-violet/10 text-research-violet',
@@ -54,7 +51,6 @@ export const ACCENT: Record<
     hoverBorderT: 'hover:border-t-research-green',
     hoverText: 'group-hover:text-research-green',
     soft: 'bg-research-green/10',
-    gradient: 'text-gradient-research',
     glow: 'rgb(var(--green) / 0.07)',
     tagHover: 'hover:border-research-green hover:text-research-green',
     badge: 'border-research-green/60 bg-research-green/10 text-research-green',

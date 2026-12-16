@@ -167,7 +167,7 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
                 placeholder="Search pages, posts, actions…"
                 className="h-12 w-full bg-transparent font-mono text-sm text-strong outline-none placeholder:text-muted"
               />
-              <kbd className="border border-line/20 px-1.5 py-0.5 font-mono text-[10px] text-muted">esc</kbd>
+              <kbd className="border border-line/20 px-1.5 py-0.5 font-mono text-[11px] text-muted">esc</kbd>
             </div>
 
             <ul id={listId} ref={listRef} role="listbox" className="max-h-[50vh] overflow-y-auto py-1">
@@ -177,7 +177,7 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
                 return (
                   <li key={item.id} role="presentation">
                     {newGroup && (
-                      <div className="px-4 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-muted">{item.group}</div>
+                      <div className="px-4 pb-1 pt-3 font-mono text-[11px] text-muted">{item.group}</div>
                     )}
                     <div
                       id={`${listId}-${i}`}
@@ -191,7 +191,7 @@ export default function CommandPalette({ entries }: { entries: PaletteEntry[] })
                       )}
                     >
                       <span className="truncate">{item.label}</span>
-                      <span className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-muted">
+                      <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-muted">
                         {item.hint}
                         {i === active && <CornerDownLeft size={11} aria-hidden />}
                       </span>

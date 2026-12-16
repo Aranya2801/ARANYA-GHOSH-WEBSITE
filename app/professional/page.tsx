@@ -8,6 +8,7 @@ import { FadeUp } from '@/components/ui/motion'
 import { CERTIFICATIONS, EDUCATION, EXAMS, EXPERIENCE, LEADERSHIP, PROJECTS, SKILLS } from '@/lib/data'
 import { ALL_PROJECTS } from '@/lib/projects'
 import { SITE } from '@/lib/site'
+import { formatDate } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 export default function ProfessionalPage() {
   return (
     <>
-      <PageHero accent="cyan" eyebrow="résumé" title={<>Pro<span className="text-gradient-pro italic">fessional</span></>} subtitle="Education, research, projects, skills.">
+      <PageHero accent="cyan" eyebrow="résumé" title={<>Professional</>} subtitle="Education, research, projects, skills.">
         <div className="mt-6 flex flex-wrap items-center gap-4 font-mono text-[11px]">
           <PrintButton />
           <a className="text-muted hover:text-strong" href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -58,9 +59,9 @@ export default function ProfessionalPage() {
           <Panel className="md:grid-cols-2 lg:grid-cols-3">
             {EXAMS.map((x) => (
               <Cell key={x.exam}>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-muted">{x.year}</div>
+                <div className="font-mono text-[11px] text-muted">{x.year}</div>
                 <h3 className="mt-1 text-sm font-semibold text-strong">{x.exam}</h3>
-                <p className={x.highlight ? 'mt-2 font-serif text-xl font-black text-pro-cyan' : 'mt-2 font-serif text-xl font-bold text-strong'}>{x.result}</p>
+                <p className={x.highlight ? 'mt-2 font-serif text-xl font-bold text-pro-cyan' : 'mt-2 font-serif text-xl font-bold text-strong'}>{x.result}</p>
                 <p className="mt-1 text-xs text-muted">{x.note}</p>
               </Cell>
             ))}
@@ -101,7 +102,7 @@ export default function ProfessionalPage() {
           <Panel className="md:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((p) => (
               <Cell key={p.title} className="flex flex-col">
-                <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted">
+                <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-muted">
                   <span>{p.category}</span>
                   <span>{p.year}</span>
                 </div>
@@ -130,7 +131,7 @@ export default function ProfessionalPage() {
           <div className="grid gap-px border border-line/10 bg-line/10 md:grid-cols-2">
             {SKILLS.map((s) => (
               <div key={s.group} className="bg-bg-2 p-5">
-                <h3 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-pro-cyan">{s.group}</h3>
+                <h3 className="mb-3 font-mono text-xs text-pro-cyan">{s.group}</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {s.items.map((i) => (
                     <Tag key={i}>{i}</Tag>
@@ -146,7 +147,7 @@ export default function ProfessionalPage() {
           <Panel className="md:grid-cols-3">
             {LEADERSHIP.map((l) => (
               <Cell key={l.role}>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-muted">{l.period}</div>
+                <div className="font-mono text-[11px] text-muted">{l.period}</div>
                 <h3 className="mt-1 font-serif text-base font-bold text-strong">{l.role}</h3>
                 <p className="text-xs text-pro-cyan">{l.org}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{l.body}</p>
@@ -163,14 +164,17 @@ export default function ProfessionalPage() {
                 <span>
                   <span className="text-strong">{c.name}</span> <span className="text-muted">— {c.org}</span>
                 </span>
-                <span className="shrink-0 font-mono text-[10px] text-muted">{c.date}</span>
+                <span className="shrink-0 font-mono text-[11px] text-muted">{c.date}</span>
               </li>
             ))}
           </ul>
         </section>
 
         <section className="no-print">
-          <SectionLabel accent="cyan">github · live</SectionLabel>
+          <SectionLabel accent="cyan">
+            {/* The GitHub Pages copy is built once per push, so its numbers are only as fresh as the build. */}
+            {process.env.NEXT_PUBLIC_STATIC === '1' ? `github, as of ${formatDate(new Date().toISOString())}` : 'github, updated hourly'}
+          </SectionLabel>
           <GithubSection />
         </section>
 

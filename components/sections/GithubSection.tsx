@@ -28,8 +28,8 @@ export default async function GithubSection() {
           ['Followers', gh.followers],
         ].map(([label, value]) => (
           <div key={label} className="bg-bg-2 p-5 text-center">
-            <div className="font-serif text-3xl font-black text-pro-cyan">{value}</div>
-            <div className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted">{label}</div>
+            <div className="font-serif text-3xl font-bold text-pro-cyan">{value}</div>
+            <div className="mt-1 font-mono text-[11px] text-muted">{label}</div>
           </div>
         ))}
       </div>
@@ -42,7 +42,7 @@ export default async function GithubSection() {
                 <ArrowUpRight size={14} className="shrink-0 text-muted" aria-hidden />
               </div>
               <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted">{r.description ?? 'No description yet.'}</p>
-              <div className="mt-4 flex items-center gap-4 font-mono text-[10px] text-muted">
+              <div className="mt-4 flex items-center gap-4 font-mono text-[11px] text-muted">
                 {r.language && <span>{r.language}</span>}
                 <span className="inline-flex items-center gap-1">
                   <Star size={11} aria-hidden /> {r.stars}

@@ -72,7 +72,7 @@ export default function Navbar() {
         )}
       >
         <Link href="/" className="font-serif text-lg italic text-strong transition-colors hover:text-diary-gold">
-          Aranya <span className="text-diary-gold">Ghosh</span>
+          Aranya Ghosh
         </Link>
 
         <ul className="hidden border border-line/20 md:flex">
