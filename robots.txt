@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://aranya2801.github.io/ARANYA-GHOSH-WEBSITE/sitemap.xml
