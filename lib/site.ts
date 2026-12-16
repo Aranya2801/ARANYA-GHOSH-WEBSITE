@@ -13,6 +13,7 @@ export const SITE = {
 export const NAV = [
   { label: 'Diary', href: '/diary', accent: 'gold' },
   { label: 'Professional', href: '/professional', accent: 'cyan' },
+  { label: 'Projects', href: '/projects', accent: 'cyan' },
   { label: 'Research', href: '/research', accent: 'violet' },
   { label: 'Blog', href: '/blog', accent: 'green' },
 ] as const

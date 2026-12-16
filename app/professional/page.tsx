@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import GithubSection from '@/components/sections/GithubSection'
 import ContactForm from '@/components/sections/ContactForm'
 import PrintButton from '@/components/PrintButton'
 import { Badge, Cell, PageHero, Panel, SectionLabel, Tag } from '@/components/ui'
 import { FadeUp } from '@/components/ui/motion'
 import { CERTIFICATIONS, EDUCATION, EXAMS, EXPERIENCE, LEADERSHIP, PROJECTS, SKILLS } from '@/lib/data'
+import { ALL_PROJECTS } from '@/lib/projects'
 import { SITE } from '@/lib/site'
 
 export const revalidate = 3600
@@ -118,6 +120,9 @@ export default function ProfessionalPage() {
               </Cell>
             ))}
           </Panel>
+          <Link href="/projects" className="no-print mt-4 inline-block font-mono text-[11px] text-pro-cyan hover:underline">
+            All {ALL_PROJECTS.length} projects on GitHub →
+          </Link>
         </section>
 
         <section>

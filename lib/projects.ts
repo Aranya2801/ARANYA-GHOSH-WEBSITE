@@ -1,0 +1,253 @@
+/**
+ * Every public repo on github.com/Aranya2801, one line each.
+ * Shown in full on /projects. The short curated list on /professional lives in lib/data.ts.
+ *
+ * To add a repo: append an entry. `repo` must be the exact GitHub repo name.
+ * `featured: true` puts it in the "start here" row at the top of /projects.
+ */
+
+export const PROJECT_CATEGORIES = [
+  'LLMs & agents',
+  'NLP',
+  'Computer vision',
+  'Forecasting & time series',
+  'Finance, fraud & risk',
+  'Recommenders',
+  'Health & medicine',
+  'Sensors & signals',
+  'Streaming & systems',
+  'Business analytics',
+  'ML fundamentals',
+  'Web & apps',
+] as const
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number]
+
+export interface RepoProject {
+  repo: string
+  title: string
+  category: ProjectCategory
+  language: string
+  summary: string
+  featured?: boolean
+}
+
+export const repoUrl = (repo: string) => `https://github.com/Aranya2801/${repo}`
+
+export const ALL_PROJECTS: RepoProject[] = [
+  // LLMs & agents
+  { repo: 'JEE-LLM-Fine-tuning', title: 'JEE-LLM', category: 'LLMs & agents', language: 'Python', featured: true,
+    summary: 'SFT and GRPO for small open LLMs on JEE Advanced problems, scored on JEEBench with the real marking scheme, negative marking included.' },
+  { repo: 'NEXUS-AI', title: 'NEXUS AI', category: 'LLMs & agents', language: 'Python', featured: true,
+    summary: 'Multi-agent RAG and research platform: hybrid retrieval, a knowledge graph and LangGraph agents, on FastAPI, pgvector and React.' },
+  { repo: 'Agentic-Resume-Chatbot', title: 'Agentic Resume Chatbot', category: 'LLMs & agents', language: 'Python',
+    summary: 'A LangGraph agent that answers questions about a resume, cites the line behind each claim and checks its own answers for invented facts.' },
+  { repo: 'Chat-with-pdf-using-Advanced-AI', title: 'Chat with PDF', category: 'LLMs & agents', language: 'Python',
+    summary: 'Question answering over PDFs with page citations, on OpenAI or local Ollama, plus a benchmark of what each pipeline step costs.' },
+  { repo: 'AI-Chat-Bot', title: 'AI Chat Bot', category: 'LLMs & agents', language: 'JavaScript',
+    summary: 'Streaming chat UI for any OpenAI-compatible API that can answer from your documents, with dense + BM25 retrieval merged by RRF.' },
+  { repo: 'ARIA-X-Advanced-Responsive-Intelligent-Assistant', title: 'ARIA X', category: 'LLMs & agents', language: 'Python',
+    summary: 'Browser voice assistant with memory that routes each request to one of eight agents. Works with no API key, better with one.' },
+  { repo: 'SMART-VIRTUAL-ASSISTANT', title: 'ARIA voice assistant', category: 'LLMs & agents', language: 'Python',
+    summary: 'Our 2023 KIIT minor project, rebuilt: a laptop voice assistant that says so when you ask for something it cannot do.' },
+  { repo: 'TalentTune-AI', title: 'TalentTune AI', category: 'LLMs & agents', language: 'Python',
+    summary: 'Explainable resume to job matching and an LLM resume rewriter whose output is fact-checked against the original before you see it.' },
+  { repo: 'Fashion-Intelligence', title: 'ARANYA: fashion intelligence', category: 'LLMs & agents', language: 'Python', featured: true,
+    summary: 'Builds a "Personal Fashion DNA" for each user and turns one photo of one garment into several looks, each scored and explained for that person.' },
+
+  // NLP
+  { repo: 'Performance-Comparison-of-Traditional-NLP-vs-Transformer-Based-Models-for-Text-Classification', title: 'Traditional NLP vs transformers', category: 'NLP', language: 'Python',
+    summary: 'TF-IDF, NB-SVM and character n-grams against neural models, tuned the same way on the same splits, across different amounts of labelled data.' },
+  { repo: 'Multi-Model-Sentiment-Analysis-NLP-Platform', title: 'Sentinel: multi-model sentiment', category: 'NLP', language: 'Python',
+    summary: 'Five sentiment models and a stacked combiner, and a test of whether their disagreement tells you when the ensemble is wrong.' },
+  { repo: 'Sentiment-Predictor-Pro', title: 'Sentiment Predictor Pro', category: 'NLP', language: 'Python',
+    summary: 'Four model types trained on four corpora and tested on all the others, with a negation challenge set and calibration under domain shift.' },
+  { repo: 'Social-Media-Sentiment-Analysis', title: 'Social media sentiment', category: 'NLP', language: 'Python',
+    summary: 'Simple models on five TweetEval tasks, which tweet preprocessing steps matter, and problems I found in two of the test sets.' },
+  { repo: 'Customer-Sentiment-Analysis-and-Business-Insight-Engine', title: 'Customer sentiment insight engine', category: 'NLP', language: 'Python',
+    summary: 'Aspect-level sentiment on customer reviews and an estimate of which complaints cost the business most. CLI, FastAPI and Streamlit.' },
+  { repo: 'Zomato-Review-Analysis', title: 'Zomato review analysis', category: 'NLP', language: 'Python',
+    summary: 'Which parts of a restaurant visit move the star rating. The original CSV turned out to be 37 sentences repeated 5,000 times, so I replaced it.' },
+  { repo: 'Resume-Screening-AI-NLP-Project', title: 'Resume screening', category: 'NLP', language: 'Python',
+    summary: 'Ranks resumes against a job description with reasons, and shows why the usual public datasets make these tools look better than they are.' },
+  { repo: 'Advanced-Resume-analyzer-using-AI', title: 'Resume Analyzer', category: 'NLP', language: 'Python',
+    summary: 'Explainable resume scoring and resume to job matching, with a benchmark that checks whether the matching works.' },
+  { repo: 'S.I.M.R.A.N.-Smart-Intelligent-Model-for-Recruitment-and-Analysis-Network', title: 'S.I.M.R.A.N.', category: 'NLP', language: 'Python',
+    summary: 'Resume to job ranking that lists what helped each score, what hurt it and which required skills are missing. Runs in the browser.' },
+  { repo: 'Plagiarism-checker-Python', title: 'Plagiarism checker', category: 'NLP', language: 'Python',
+    summary: 'Pairwise text reuse detection with n-gram containment, LCS and winnowing, labelled as near copy, light or heavy revision, or original.' },
+  { repo: 'Real-Time-Multi-Modal-Misinformation-Detection-using-Text-Image-and-Network-Signals', title: 'VeriGuard: multi-modal misinformation', category: 'NLP', language: 'Python',
+    summary: 'How much text, image, account and cascade signals each add to fake-news detection, and how to combine them when some are missing.' },
+
+  // Computer vision
+  { repo: 'Deepfake-Classification', title: 'Deepfake classification', category: 'Computer vision', language: 'Python', featured: true,
+    summary: 'Face deepfake detection on FaceForensics++ and Celeb-DF, tested on held-out methods, a second dataset and re-encoding rather than in-domain AUC alone.' },
+  { repo: 'Low-Latency-Edge-Based-Object-Detection-using-Model-Optimization-Techniques', title: 'Edge object detection', category: 'Computer vision', language: 'Python',
+    summary: 'How much faster YOLOv8 runs on a CPU with INT8/FP16, pruning with distillation and lower resolution, and what each costs on VOC2007.' },
+  { repo: 'Object-Detector', title: 'Object Detector', category: 'Computer vision', language: 'Python',
+    summary: 'How small YOLO models degrade on noisy, dark, hazy or blurred CCTV frames, and whether cheap classical restoration wins any of it back.' },
+  { repo: 'Object-detection-using-AI', title: 'Object detection with YOLO', category: 'Computer vision', language: 'Python',
+    summary: 'Real-time YOLO11/YOLOv8 detection with tracking and zone counting, plus a study of what confidence thresholds really mean on COCO.' },
+  { repo: 'End-to-End-Real-Time-Face-Identification-Attendance-System-using-CNNs', title: 'Face identification attendance', category: 'Computer vision', language: 'Python',
+    summary: 'Attendance from a camera feed: face detection, 512-d embeddings and open-set matching, with check-in rules and a small dashboard.' },
+  { repo: 'Facemask-detection-Project', title: 'Face mask detection', category: 'Computer vision', language: 'Python',
+    summary: 'MobileNetV2 on top of an SSD face detector, and an evaluation of where the high accuracy from a random image split falls apart.' },
+  { repo: 'Suspicious-Activity-Tracker', title: 'Suspicious activity tracker', category: 'Computer vision', language: 'Python',
+    summary: 'Flags unusual behaviour in fixed CCTV footage from tracked trajectories, using zone rules and a one-class model fit on normal footage.' },
+  { repo: 'Flower-Classification-using-AI', title: 'Oxford Flowers-102', category: 'Computer vision', language: 'Python',
+    summary: 'Thirteen pretrained backbones on few-shot flower recognition: does architecture, ImageNet accuracy or pretraining data matter most?' },
+  { repo: 'Image-Based-Species-Recognition', title: 'Bird species recognition', category: 'Computer vision', language: 'Python',
+    summary: 'CUB-200-2011 with frozen features, judged on how bad the mistakes are and on whether unseen species get the right family.' },
+  { repo: 'ISRO-Satellite-Image-Classification', title: 'Satellite land-cover classification', category: 'Computer vision', language: 'Python',
+    summary: 'Small CNNs trained from scratch on EuroSAT on a laptop CPU, as groundwork for ISRO ResourceSat LISS-III/IV imagery.' },
+  { repo: 'Dog-Cat-Image-Classification-Project', title: 'Cats vs dogs with 2,000 images', category: 'Computer vision', language: 'Python',
+    summary: 'My first deep learning project, revisited: fine-tuning vs frozen features on small data, calibration and robustness to blur.' },
+  { repo: 'Real-Time-Disaster-Prediction-using-Satellite-Data-and-Time-Series-Deep-Learning', title: 'Flood forecasting from satellites', category: 'Computer vision', language: 'Python',
+    summary: '1 to 3 day per-pixel flood forecasts from free satellite data: rainfall, Sentinel-1 radar and terrain. Sequence models vs boosted trees.' },
+
+  // Forecasting & time series
+  { repo: 'Comparative-Study-of-ARIMA-LSTM-and-Prophet-for-Demand-Forecasting', title: 'ARIMA vs LSTM vs Prophet', category: 'Forecasting & time series', language: 'Python',
+    summary: 'The three on 415 Walmart series at three aggregation levels, with rolling-origin backtests, interval scores and significance tests.' },
+  { repo: 'Adaptive-Demand-Forecasting-using-Real-Time-Sales-Data-and-Machine-Learning', title: 'Adaptive demand forecasting', category: 'Forecasting & time series', language: 'Python',
+    summary: 'Replays two years of daily sales one day at a time to measure what each way of keeping a model current buys in accuracy and refits.' },
+  { repo: 'Sales-Predictor', title: 'Sales Predictor', category: 'Forecasting & time series', language: 'Python',
+    summary: 'Weekly sales for 45 Walmart stores, 1 to 8 weeks ahead, with prediction intervals checked against what happened.' },
+  { repo: 'Stock-Price-Sales-Forecasting-Engine', title: 'Forecasting engine', category: 'Forecasting & time series', language: 'Python',
+    summary: 'When does a plain average of forecasts beat weighting by past accuracy? A test of the forecast combination puzzle.' },
+  { repo: 'Stock-Price-Prediction', title: 'Stock price prediction', category: 'Forecasting & time series', language: 'Python',
+    summary: 'Seven models from "predict zero" to a Transformer, on returns instead of prices, trained on the past and charged trading costs.' },
+  { repo: 'Real-Time-Stock-Price-Prediction-using-News-Sentiment-and-Time-Series-Models', title: 'Stock returns and news sentiment', category: 'Forecasting & time series', language: 'Python',
+    summary: 'Does the tone of today\'s headlines help predict tomorrow\'s return once timing leaks are removed and the result is tested properly?' },
+  { repo: 'Predictive-Maintenance', title: 'Predictive maintenance', category: 'Forecasting & time series', language: 'Python',
+    summary: 'Remaining useful life on NASA C-MAPSS turbofans, with conformal intervals that are tight near failure.' },
+  { repo: 'Power-Plant-Energy-Output', title: 'Power plant energy output', category: 'Forecasting & time series', language: 'Python',
+    summary: 'Net hourly output of a combined cycle plant from four ambient readings, on the UCI CCPP data.' },
+  { repo: 'Advanced-Quantum-Enhanced-Adaptive-Intelligence-Framework', title: 'AQIAF: smart-building energy', category: 'Forecasting & time series', language: 'Python',
+    summary: 'Building load forecasting, anomaly detection and quantum vs classical optimisation, with the results that did not work reported as they are.' },
+
+  // Finance, fraud & risk
+  { repo: 'Real-Time-Fraud-Detection-using-Graph-Neural-Networks-in-Transaction-Networks', title: 'Fraud detection with GNNs', category: 'Finance, fraud & risk', language: 'Python', featured: true,
+    summary: 'Scores payments as they happen from the last week\'s payment graph. GCN, GraphSAGE and GAT against strong tabular baselines.' },
+  { repo: 'FraudShield-AI-Real-Time-Financial-Fraud-Detection-Platform', title: 'FraudShield', category: 'Finance, fraud & risk', language: 'Python',
+    summary: 'Real-time fraud scoring that only uses what a bank would know at the moment it has to decide.' },
+  { repo: 'Fraud-Detection-System-ADVANCED-FINANCE', title: 'Sentinel: fraud and mule rings', category: 'Finance, fraud & risk', language: 'Python',
+    summary: 'Card and UPI fraud scoring with behavioural features shared by training and API, plus money-mule ring detection in the transfer graph.' },
+  { repo: 'Fraud-Detection-in-Financial-Transactions', title: 'Fraud detection in transactions', category: 'Finance, fraud & risk', language: 'Python',
+    summary: 'Which fraud-notebook habits survive a time-based split and money-based scoring, plus GNNs on the Elliptic Bitcoin data.' },
+  { repo: 'AI-Based-Credit-Risk-Assessment-and-Loan-Default-Prediction-System', title: 'Credit risk and loan default', category: 'Finance, fraud & risk', language: 'Python',
+    summary: 'PD models plus calibration, cut-offs, adverse-action reasons, fairness, drift and expected loss. Is boosting worth it over a WoE scorecard?' },
+  { repo: 'Interpretable-Machine-Learning-for-Credit-Risk-Assessment-using-SHAP-and-LIME', title: 'SHAP and LIME for decline letters', category: 'Finance, fraud & risk', language: 'Python',
+    summary: 'Checks whether the top SHAP or LIME features are sound enough to put in a legally required credit decline letter.' },
+  { repo: 'AI-Powered-Quantitative-Trading-Intelligence-Platform', title: 'QuantAI', category: 'Finance, fraud & risk', language: 'Python',
+    summary: 'Walk-forward tests of market regime models and of whether portfolio optimisers beat equal weights, after costs, with confidence intervals.' },
+  { repo: 'AI-Powered-Dynamic-Pricing-Optimization-System', title: 'Dynamic pricing', category: 'Finance, fraud & risk', language: 'Python',
+    summary: 'Simulations on learning a demand curve you cannot see: elasticity models, pricing while learning, and fixed stock with a deadline.' },
+  { repo: 'Loan-Approval-KNN', title: 'Loan approval with KNN', category: 'Finance, fraud & risk', language: 'Jupyter Notebook',
+    summary: 'k-nearest neighbours on 226 applications and two features, small enough to plot everything and see what the model does.' },
+  { repo: 'American-Express-Data-Analysis', title: 'American Express 2016 to 2025', category: 'Finance, fraud & risk', language: 'Jupyter Notebook',
+    summary: 'How Amex makes money and how that changed, from hand-collected SEC filings, with COVID as the stress test.' },
+
+  // Recommenders
+  { repo: 'Hybrid-Recommendation-Engine', title: 'Hybrid recommendation engine', category: 'Recommenders', language: 'Python',
+    summary: 'Blends eight scoring components per user. The tuned blend beats EASE by about 11% NDCG@10 on two MovieLens sets.' },
+  { repo: 'AI-Recommendation-Engine', title: 'AI recommendation engine', category: 'Recommenders', language: 'Python',
+    summary: 'Eight top-N recommenders on MovieLens-1M: when a neural model wins, is it the model, the tuning or the protocol?' },
+  { repo: 'Adaptive-Recommendation-Systems-using-Reinforcement-Learning-in-Dynamic-Environments', title: 'Adaptive recommendation with RL', category: 'Recommenders', language: 'Python',
+    summary: 'Contextual bandits and deep RL in a simulated world where tastes drift, trends hit, items churn and users get bored.' },
+  { repo: 'Netflix-Movie-Recommendation', title: 'Netflix recommendation', category: 'Recommenders', language: 'Python',
+    summary: 'Nine session-based models under one protocol. The "viewing log" turned out to be a relabelled grocery-basket dataset.' },
+  { repo: 'Facebook-Ads-Optimization', title: 'Ad optimisation with bandits', category: 'Recommenders', language: 'Python',
+    summary: 'Ten ad creatives and a fixed budget: A/B testing against eps-greedy, UCB variants, Thompson sampling and more.' },
+  { repo: 'Big-Basket-Cart-Prediction', title: 'BigBasket cart prediction', category: 'Recommenders', language: 'Python',
+    summary: 'Next-item prediction for grocery baskets, and a check of how many mined association rules survive a randomised null.' },
+
+  // Health & medicine
+  { repo: 'Breast-Cancer-Detection-Medical-Imaging-AI', title: 'Breast cancer detection', category: 'Health & medicine', language: 'Python',
+    summary: 'Benign vs malignant on WDBC with nested CV, a once-opened test set, a sensitivity-first threshold and conformal prediction.' },
+  { repo: 'Predict-Heart-Attack-using-AI', title: 'Coronary artery disease prediction', category: 'Health & medicine', language: 'Python',
+    summary: 'How much ML adds on the UCI heart data once evaluated properly, and whether a model from one hospital works in another.' },
+  { repo: 'Heart-Attack-Risk-Prediction-Using-AI-CNN-Based-Species-Classification', title: 'Heart risk and malaria species', category: 'Health & medicine', language: 'Python',
+    summary: 'Two medical datasets, one question: is a high random-split score the medicine, or where the data came from?' },
+  { repo: 'COVID19-Hospitalization-Prediction', title: 'COVID-19 hospital admission', category: 'Health & medicine', language: 'Python',
+    summary: 'Predicting admission at first assessment for 101k Mexican patients, and whether the model holds up later and in other states.' },
+  { repo: 'RBC-Polynomial-Regression', title: 'RBC polynomial regression', category: 'Health & medicine', language: 'Python',
+    summary: 'Degree selection on blood-count data, and why a censored (Tobit) model fits the reticulocyte target better than a polynomial.' },
+  { repo: 'Smartwatch-Data-Analysis', title: 'Smartwatch data audit', category: 'Health & medicine', language: 'Jupyter Notebook',
+    summary: 'My first version claimed 99.9% accuracy. This audit shows why almost none of it held up and what the data can support.' },
+
+  // Sensors & signals
+  { repo: 'Deep-CNN-Autoencoder-for-Radar-Classification-of-Similar-Aided-vs-Unaided-Human-Activities', title: 'Radar activity classification', category: 'Sensors & signals', language: 'Python', featured: true,
+    summary: 'My IIIT Nagpur re-implementation of a convolutional autoencoder for telling cane, walker and wheelchair gaits apart from radar.' },
+  { repo: 'AI-Powered-Navigation-for-Autonomous-Vehicles-Real-Time-Hadoop-Cluster-Fault-Detection', title: 'Fleet navigation + Hadoop faults', category: 'Sensors & signals', language: 'Python',
+    summary: 'IIT Kharagpur work: navigation from simulated LiDAR and EKF pose, and real-time fault detection for the telemetry cluster.' },
+  { repo: 'Real-Time-Activity-Recognition-via-Wearable-Sensors', title: 'Activity recognition from wearables', category: 'Sensors & signals', language: 'Python',
+    summary: 'Phone accelerometer and gyroscope activity recognition, tested on unseen users and in a live stream.' },
+  { repo: 'Activity-Recognition-System', title: 'Activity Recognition System', category: 'Sensors & signals', language: 'Python',
+    summary: 'Six activities on UCI HAR, with the checks that matter before a model like this runs on someone\'s phone.' },
+  { repo: 'Speech-Recognition', title: 'Connected-digit speech recognition', category: 'Sensors & signals', language: 'Python',
+    summary: 'A CTC digit recogniser written from scratch on the Free Spoken Digit Dataset, and experiments on where it breaks.' },
+  { repo: 'AI-Driven-Real-Time-Adaptive-Water-Purification-using-Reinforcement-Learning', title: 'Water purification with RL', category: 'Sensors & signals', language: 'Python',
+    summary: 'PPO and SAC agents dosing chemicals in a simulated treatment plant, compared with fixed dosing and a PI controller.' },
+  { repo: 'RAILMIND-AI-Autonomous-Intelligent-Railway-Optimization-Network-FOR-INDIAN-RAILWAYS', title: 'RailMind', category: 'Sensors & signals', language: 'Python', featured: true,
+    summary: 'Simulation of the Howrah to New Delhi Grand Chord: dispatching rules, the "smart stop" idea, and predicting delay at the terminus.' },
+
+  // Streaming & systems
+  { repo: 'Advanced-explainable-real-time-decision-engine', title: 'Explainable real-time decision engine', category: 'Streaming & systems', language: 'Jupyter Notebook',
+    summary: 'Streaming events to calibrated predictions with conformal uncertainty, cost-based decisions with guardrails, and an explanation for each.' },
+  { repo: 'Real-Time-Traffic-Prediction-using-Streaming-Data-and-Machine-Learning', title: 'Real-time traffic prediction', category: 'Streaming & systems', language: 'Python',
+    summary: 'PeMS loop-detector data replayed tick by tick: 5 to 60 minute forecasts, scored as the real values arrive, with online adaptation.' },
+  { repo: 'Streaming-Sentiment-Analysis-and-Trend-Detection-for-Customer-Feedback', title: 'Streaming sentiment and trend detection', category: 'Streaming & systems', language: 'Python',
+    summary: 'Catches the moment complaints start piling up in a stream of short customer messages, and says what they are about.' },
+  { repo: 'Real-Time-Anomaly-Detection-in-System-Logs-using-Unsupervised-Learning', title: 'Log anomaly detection', category: 'Streaming & systems', language: 'Python',
+    summary: 'Parses raw logs into templates and sessions, flags anomalies without labels, and checks each line as it arrives.' },
+
+  // Business analytics
+  { repo: 'End-to-End-Business-Analytics-Dashboard', title: 'Business analytics dashboard', category: 'Business analytics', language: 'Python',
+    summary: 'DuckDB warehouse, KPI dashboard and four models on synthetic retail data, synthetic on purpose so the right answers are known.' },
+  { repo: 'Customer-Churn-Prediction', title: 'Telco churn', category: 'Business analytics', language: 'Python',
+    summary: 'What the best AUC is worth when you have to decide who gets a retention offer, and what class weighting does to probabilities.' },
+  { repo: 'AmEx-Customer-Churn-Prediction', title: 'Card and bank churn', category: 'Business analytics', language: 'Python',
+    summary: 'Churn on two datasets, focused on drivers, trustworthy probabilities and what a retention campaign would actually gain.' },
+  { repo: 'AMAZON-User-Segmentation', title: 'Customer segmentation', category: 'Business analytics', language: 'Python',
+    summary: 'Stability-checked clustering of 5,000 e-commerce customers, compared with the shipped labels, with a Streamlit dashboard.' },
+  { repo: 'Instagram-Ad-Purchase-Prediction', title: 'Instagram ad purchase prediction', category: 'Business analytics', language: 'Python',
+    summary: 'The synthetic data includes the true purchase probability, which gives an exact ceiling for how good any model can get.' },
+  { repo: 'IPL-Win-Prediction-Model', title: 'IPL chase win probability', category: 'Business analytics', language: 'Jupyter Notebook',
+    summary: 'Ball-by-ball win probability, 2008 to 2026. The usual model broke once the impact player rule pushed par scores up.' },
+  { repo: 'Detecting-and-Mitigating-Bias-in-Machine-Learning-Models', title: 'Bias detection and mitigation', category: 'Business analytics', language: 'Python',
+    summary: 'biasaudit: fairness metrics and five mitigation methods written from scratch, checked against fairlearn, and what each one costs.' },
+
+  // ML fundamentals
+  { repo: 'Titanic-Survival-Prediction', title: 'Titanic, re-evaluated', category: 'ML fundamentals', language: 'Python',
+    summary: 'Uses the full titanic3 list to score the hidden Kaggle test set, and measures how much reported accuracy is noise or leakage.' },
+  { repo: 'Iris-Flower-Classification', title: 'Iris, done properly', category: 'ML fundamentals', language: 'Python',
+    summary: 'Nested CV, a corrected significance test, ablations and conformal sets, to see how much of "100% accuracy" was real.' },
+  { repo: 'Salary-Grade-SVR-DT-RF', title: 'Salary vs grade', category: 'ML fundamentals', language: 'Python',
+    summary: 'SVR, decision tree and random forest on 12 rows: how to evaluate anything honestly when the target grows 235x.' },
+  { repo: 'Salary-Simple-Linear-Regression', title: 'Salary vs experience', category: 'ML fundamentals', language: 'Jupyter Notebook',
+    summary: 'Simple linear regression written out in full, with robust errors and diagnostics checked against statsmodels.' },
+
+  // Web & apps
+  { repo: 'ARANYA-GHOSH-GATE-NOTES', title: 'GATE notes', category: 'Web & apps', language: 'CSS', featured: true,
+    summary: 'My GATE CS and DA revision notes: 48 topic notes, formula sheets and 61 worked practice questions.' },
+  { repo: 'Bharat-Gas-Agency-CRM', title: 'Bharat Gas agency CRM', category: 'Web & apps', language: 'TypeScript',
+    summary: 'Booking, delivery and stock for an LPG distributor, with refill forecasting, misuse scoring and trip planning. All in the browser.' },
+  { repo: 'Hospital-Management-System-master', title: 'MedCore HMS', category: 'Web & apps', language: 'JavaScript',
+    summary: 'OPD scheduling, records, wards and GST billing, plus a clinic simulator that tests when no-show prediction actually helps.' },
+  { repo: 'Flutter-RecipeApplication-master', title: 'Saveur', category: 'Web & apps', language: 'Dart',
+    summary: 'Flutter recipe app with weekly meal plans, a merged shopping list, recommendations and typo-tolerant search, all offline.' },
+  { repo: 'Amazon-Clone-Main', title: 'Amazon clone', category: 'Web & apps', language: 'JavaScript',
+    summary: 'A plain-JS storefront used as a test bed for search ranking and recommendations, with an offline evaluation.' },
+  { repo: 'Spotify-Clone-Web-Development', title: 'Spotify clone', category: 'Web & apps', language: 'JavaScript',
+    summary: 'Web player that analyses the audio itself (tempo, key, energy) for song radio, "more like this" and smooth shuffle.' },
+  { repo: 'Build-PhonePe-Website-Web-Development', title: 'PhonePe web clone', category: 'Web & apps', language: 'JavaScript',
+    summary: 'A front-end study of the PhonePe landing page in plain HTML, CSS and JavaScript.' },
+  { repo: 'Pokemon-Pokedex', title: 'Pokédex', category: 'Web & apps', language: 'JavaScript',
+    summary: 'React Pokédex on PokeAPI, plus a small study of what a Pokémon\'s type can be predicted from.' },
+  { repo: 'Android-Calculator', title: 'Calculator', category: 'Web & apps', language: 'TypeScript',
+    summary: 'A browser calculator that gets 0.1 + 0.2, 1 ÷ 3 × 3 and sin(180°) right.' },
+  { repo: 'Dynamic-Ping-Pong-Web-Development', title: 'Dynamic Ping Pong', category: 'Web & apps', language: 'JavaScript',
+    summary: 'Pong with spin, five bot levels and an opponent that adapts to keep games close, tested over thousands of bot matches.' },
+  { repo: 'Wave-bell-with-JavaScript', title: 'WaveBell', category: 'Web & apps', language: 'JavaScript',
+    summary: 'A Web Audio synth and bell-modelling playground in plain JavaScript, no dependencies.' },
+]

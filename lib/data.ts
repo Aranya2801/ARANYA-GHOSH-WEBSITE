@@ -4,6 +4,8 @@
  * Daily writing lives in /content (Markdown), not here.
  */
 
+import { ALL_PROJECTS } from '@/lib/projects'
+
 export interface Project {
   title: string
   category: string
@@ -38,7 +40,7 @@ export const STATS = [
   { value: 'AIR 3', label: 'GATE DS & AI' },
   { value: 'AIR 147', label: 'GATE CS & IT' },
   { value: '3', label: 'Research internships' },
-  { value: '8', label: 'ML projects' },
+  { value: String(ALL_PROJECTS.length), label: 'GitHub projects' },
 ]
 
 export const EDUCATION = [
@@ -182,6 +184,7 @@ export const PROJECTS: Project[] = [
     year: '2023',
     summary: 'Benchmarked Logistic Regression, Naive Bayes and LSTM on social-media and review data; shipped the best model as a RESTful Flask API.',
     tags: ['BERT', 'LSTM', 'Flask', 'NLTK', 'spaCy'],
+    github: 'https://github.com/Aranya2801/Multi-Model-Sentiment-Analysis-NLP-Platform',
   },
   {
     title: 'Stock Price & Sales Forecasting Engine',
@@ -189,6 +192,7 @@ export const PROJECTS: Project[] = [
     year: '2023',
     summary: 'ARIMA and LSTM forecasters with walk-forward validation for realistic backtesting; financial-API ingestion and an interactive dashboard.',
     tags: ['LSTM', 'ARIMA', 'Pandas', 'APIs'],
+    github: 'https://github.com/Aranya2801/Stock-Price-Sales-Forecasting-Engine',
   },
   {
     title: 'Hybrid Recommender Engine',
@@ -196,6 +200,7 @@ export const PROJECTS: Project[] = [
     year: '2023',
     summary: 'Matrix factorisation, KNN and content-based filtering on e-commerce interactions, compared with precision@k, recall@k and RMSE.',
     tags: ['Scikit-Learn', 'Matrix Factorization', 'KNN'],
+    github: 'https://github.com/Aranya2801/Hybrid-Recommendation-Engine',
   },
   {
     title: 'Activity Recognition via Wearable Sensors',
